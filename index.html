@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zar Bulucu</title>
+<meta name="claude:search" content="Zar Bulucu, standart zarlarla aynı toplam olasılıklarını veren yeniden numaralandırılmış zar çiftlerini (Sicherman zarları gibi) siklotomik polinomlarla bulan Türkçe bir araçtır. Yüz sayıları girilir; çözümler bordo bir zar tepsisinde fildişi zarlar olarak, elenen adaylar negatif katsayılarıyla, madeni para ölçütü 81 adaylık bir tabloyla, sabitlenme grafiği ve sanal zar atma simülasyonuyla gösterilir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141011);--ink:light-dark(#1f1a1b,#f1ebe6);--quiet:light-dark(#6b6062,#b7aaa8);--line:light-dark(#e6dfdc,#3a3133);--tray:light-dark(#4a1626,#2b0c16);--tray2:light-dark(#5c1d31,#3a1220);--die:#fbf6ec;--dieink:#231a1c;--acc:light-dark(#d23f26,#ff6a4d);--ok:light-dark(#1d6b45,#6fd19b);--panel:light-dark(#faf7f5,#1d1718)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+html{background:var(--bg)}
+header,nav,main,footer,main>section{max-width:100%;overflow-x:clip}
+.rej,.facs,.sol h3,.cmp,.pair{overflow-wrap:anywhere}
+html.sergi body{font-size:19px}
+html.sergi .die{width:44px;height:44px;font-size:20px}
+html.sergi .sec{font-size:clamp(28px,3.2vw,38px)!important}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.top h1{font-size:clamp(32px,4.4vw,46px);font-weight:800}
+.lead{margin:6px 0 0;color:var(--quiet);max-width:72ch}
+form{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin-top:6px}
+.grp{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.grp b{font:600 13px/1.2 Inter,sans-serif;color:var(--quiet);width:100%}
+label{display:grid;gap:4px;font-size:13px;color:var(--quiet)}
+input[type=number]{width:5.6em;height:44px;font:600 18px Archivo,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--tray);color:#fff;font:700 16px Archivo,Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.presets,.btns{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--acc)}
+.status{min-height:1.4em;color:var(--acc);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+nav .wrap{display:flex;gap:4px 18px;align-items:center;overflow-x:auto;min-height:52px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font:600 15px Inter,sans-serif;padding:12px 0;border-bottom:3px solid transparent}
+nav a:hover{border-bottom-color:var(--acc)}
+nav .sp{flex:1}
+nav .btn{flex:none;height:36px;font-size:14px;padding:0 12px}
+.trayband{background:var(--tray);color:#fff}
+.traygrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:900px){.traygrid{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:14px}
+.fig1{background:var(--tray2);border-radius:12px;padding:10px 12px}
+.fig1 .v{font:800 clamp(24px,2.6vw,32px)/1.1 Archivo,sans-serif;overflow-wrap:anywhere}
+.fig1.wide{grid-column:1/-1}
+.fig1.wide .v{font-size:clamp(18px,2vw,24px);line-height:1.3}
+.fig1.xl .v{font-size:15px;font-weight:700;line-height:1.45;font-variant-numeric:tabular-nums}
+.fig1 .l{font-size:13px;color:#f3d9de}
+.sols{display:grid;gap:12px}
+.sol{background:var(--tray2);border:2px solid transparent;border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;color:#fff;font:inherit;width:100%}
+.sol[aria-pressed=true]{border-color:#fbe3c4}
+.sol h3{font-size:17px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font:600 12px Inter,sans-serif;padding:2px 9px;border-radius:999px;background:var(--die);color:var(--dieink)}
+.tag.ns{background:var(--acc);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.row .who{font-size:13px;color:#f3d9de;width:4.6em}
+.die{width:34px;height:34px;border-radius:8px;background:var(--die);color:var(--dieink);display:grid;place-items:center;font:800 16px Archivo,sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.die.w{width:auto;padding:0 6px}
+.facs{font-size:13px;color:#f3d9de;margin-top:8px;overflow-wrap:anywhere}
+.long{font-size:14px;line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
+.chartbox h2{font-size:20px;font-weight:700;margin:0 0 4px}
+.chartbox p{margin:0 0 8px;font-size:14px;color:#f3d9de}
+.fig{position:relative;height:260px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.more{margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+h2.sec{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:10px}
+.steps{margin:0;padding-left:1.2em}
+.steps li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--quiet);font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kind{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.kind.mv{border-color:var(--acc);color:var(--acc)}
+.grid td,.grid th{text-align:center;padding:4px 6px;font-variant-numeric:tabular-nums}
+.grid th{color:var(--ink);background:var(--panel)}
+.note{color:var(--quiet);font-size:14px}
+.splits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rejs{display:grid;gap:8px;max-height:420px;overflow-y:auto;padding-right:4px}
+.rej{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel);text-align:left;font:inherit;color:var(--ink);cursor:pointer;width:100%}
+.rej[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.rej small{display:block;color:var(--quiet);font-size:13px}
+.why{color:var(--acc);font-weight:600;font-size:14px}
+.coefs{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 12px}
+.cf{min-width:30px;padding:2px 3px;border:1px solid var(--line);border-radius:6px;text-align:center;font:600 13px/1.25 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.cf i{display:block;font-style:normal;font-weight:400;font-size:13px;color:var(--quiet)}
+.cf.neg{background:var(--acc);border-color:var(--acc);color:#fff}
+.cf.neg i{color:#fff}
+.cf.z{opacity:.55}
+.cf.gap{border:0;min-width:auto;align-self:center;color:var(--quiet)}
+.coinband{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.verdict{font:800 clamp(22px,2.6vw,30px)/1.15 Archivo,Inter,sans-serif;margin:12px 0 6px}
+.verdict.yes{color:var(--ok)}.verdict.no{color:var(--acc)}
+.coins{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.coin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px Archivo,sans-serif;border:2px solid var(--line);color:var(--quiet)}
+.coin.p{background:#e9c46a;border-color:#c9a13f;color:#2b2008}
+.coin.r{outline:3px solid var(--acc);outline-offset:2px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px;margin:12px 0}
+.cmp div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.cmp b{display:block;font:800 20px Archivo,sans-serif}
+.cmp .bad b{color:var(--acc)}
+.flag{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px}
+.g81{display:grid;grid-template-columns:auto repeat(9,minmax(0,1fr));gap:3px;font-size:13px;min-width:520px}
+.g81 .h{color:var(--quiet);text-align:center;align-self:center;font-variant-numeric:tabular-nums}
+.c81{border:0;border-radius:6px;min-height:40px;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--dieink);background:var(--die);box-shadow:inset 0 0 0 1px var(--line)}
+.c81.ok{background:var(--ok);color:#fff;box-shadow:none}
+.c81.fa{background:light-dark(#f6dcd6,#4a2420);color:light-dark(#8a2413,#ffb4a3)}
+.c81.sp{outline:3px solid var(--acc);outline-offset:-3px}
+.c81[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--quiet);margin:8px 0}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+.legend .nosw::before{background:transparent;box-shadow:inset 0 0 0 2px var(--acc)}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.guide a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);color:var(--ink);text-decoration:none}
+.guide a:hover{border-color:var(--acc)}
+.guide b{display:block;font:700 17px Archivo,Inter,sans-serif;margin-bottom:2px}
+.guide span{font-size:14px;color:var(--quiet)}
+.guide em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:600;color:var(--acc)}
+.intro{max-width:80ch;margin:0 0 14px}
+.intro b{color:var(--ink)}
+.src{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--quiet);margin-bottom:8px}
+.trayband .src{border-color:rgba(255,255,255,.35);color:#f3d9de}
+.trayband .intro{color:#f3d9de}
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:12px 0}
+.cnt div{border-radius:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--line)}
+.cnt b{display:block;font:800 28px/1 Archivo,sans-serif}
+.cnt span{font-size:13px;color:var(--quiet)}
+.fig2{position:relative;height:300px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.fig2>svg{position:absolute;inset:0;width:100%;height:100%}
+.rollband{background:var(--tray);color:#fff}
+.rollband .note{color:#f3d9de}
+.rollgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:900px){.rollgrid{grid-template-columns:minmax(0,1fr)}}
+.pair{background:var(--tray2);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.pair h3{font-size:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pair .now{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.big{width:58px;height:58px;border-radius:12px;background:var(--die);color:var(--dieink);display:grid;place-items:center;font:800 26px Archivo,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.big.alt{background:var(--acc);color:#fff}
+.sum{font:800 26px Archivo,sans-serif}
+.rollband .btn{background:var(--die);color:var(--dieink)}
+.rollband .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.rollband .btn[aria-pressed=true]{background:var(--acc);color:#fff}
+.fig3{position:relative;height:300px}
+.fig3>svg{position:absolute;inset:0;width:100%;height:100%}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 24px;margin:8px 0}
+.kpis b{font:800 26px Archivo,sans-serif;display:block}
+.kpis span{font-size:13px;color:#f3d9de}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div><h1>Zar Bulucu</h1>
+  <p class="lead">İki standart zarla aynı toplam olasılıklarını veren bütün zar çiftlerini bulur. Standart zarların ve yeni zarların yüz sayılarını girin; araç, zar polinomunu siklotomik çarpanlarına ayırıp bu çarpanların iki zara bütün paylaştırılışlarını dener.</p></div>
+  <form id="f" autocomplete="off">
+    <div class="grp"><b>Standart zarlar</b>
+      <label>1. zar<input id="a" type="number" min="1" max="5000" value="6" inputmode="numeric"></label>
+      <label>2. zar<input id="b" type="number" min="1" max="5000" value="6" inputmode="numeric"></label></div>
+    <div class="grp"><b>Yeni zarlar</b>
+      <label>1. zar<input id="s" type="number" min="1" max="25000000" value="6" inputmode="numeric"></label>
+      <label>2. zar<input id="t" type="number" min="1" max="25000000" value="6" inputmode="numeric"></label></div>
+    <button class="btn" type="submit">Çözümleri bul</button>
+    <button class="btn ghost" type="button" id="copy">Kopyala</button>
+  </form>
+  <div class="presets" id="presets"></div>
+  <div class="status" id="status" role="status"></div>
+</div></header>
+<nav aria-label="Bölümler"><div class="wrap">
+  <a href="#cozumler">Çözümler</a><a href="#neden">Neden olmuyor?</a><a href="#para">Madeni para ölçütü</a><a href="#sabit">Sabitlenme</a><a href="#at">Zar at</a><a href="#tablo">Toplam tablosu</a>
+  <span class="sp"></span><button class="btn ghost" type="button" id="bigbtn" aria-pressed="false">Sergi modu</button>
+</div></nav>
+<main>
+<section class="band" style="padding-top:clamp(16px,2vw,24px)"><div class="wrap">
+  <h2 class="sec" style="font-size:22px">Bu sayfada neler var?</h2>
+  <p class="intro note">Sayfa iki tür bölümden oluşur. Çözümler, Neden olmuyor?, Zar at ve Toplam tablosu yukarıdaki formda girdiğiniz zarları kullanır. Madeni para ölçütü ve Sabitlenme bölümlerinin kendi girdi kutuları vardır ve üstteki formdan bağımsız çalışır. Her bölümün başındaki küçük etiket bunu hatırlatır.</p>
+  <div class="guide">
+    <a href="#cozumler"><b>Çözümler</b><span>Standart zarlarla aynı dağılımı veren bütün zar çiftleri.</span><br><em>Üstteki formu kullanır</em></a>
+    <a href="#neden"><b>Neden olmuyor?</b><span>Elenen adaylar ve onları imkânsız kılan negatif katsayı.</span><br><em>Üstteki formu kullanır</em></a>
+    <a href="#para"><b>Madeni para ölçütü</b><span>Projenin ana bulgusu: p, q, r asalları için 81 aday çift ve Teorem 1.</span><br><em>Kendi girdileri var</em></a>
+    <a href="#sabit"><b>Sabitlenme</b><span>a ve P yüzlü zarlarda çözüm sayısının sabitlenmesi (Teorem 3 ve 4).</span><br><em>Kendi girdileri var</em></a>
+    <a href="#at"><b>Zar at</b><span>Standart zarları ve bulunan çözümü sanal olarak atıp karşılaştırın.</span><br><em>Üstteki formu kullanır</em></a>
+  </div>
+</div></section>
+<section class="band trayband" id="cozumler"><div class="wrap">
+  <span class="src">Üstteki formdaki zarlar</span>
+  <h2 class="sec">Çözümler</h2>
+  <p class="intro">Her kutu bir zar çiftidir; ilk kutu her zaman standart zarlardır. Bir kutuya tıklayınca aşağıdaki çarpan tablosu, "Neden olmuyor?" ve "Zar at" bölümleri o çifte göre güncellenir. Üstteki üç sayı, bu yöntemin kaç aday denediğini ve kaba kuvvetin kaç aday denemesi gerekeceğini karşılaştırır.</p>
+</div><div class="wrap traygrid">
+  <div>
+    <div class="figs" id="figs"></div>
+    <div class="sols" id="sols"></div>
+    <div class="more" id="more"></div>
+  </div>
+  <div class="chartbox">
+    <h2>Toplam dağılımı</h2>
+    <p id="chartsub"></p>
+    <div class="fig" id="chart"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2 class="sec">Nasıl çalışır?</h2>
+    <ol class="steps">
+      <li>Bir zar, her yüzü için x'in o yüzdeki sayı kadar kuvveti toplanarak polinomla gösterilir. İki zarın toplam dağılımı, iki polinomun çarpımıdır.</li>
+      <li>Standart zarların çarpımı siklotomik polinomlara (Φ<sub>d</sub>) ayrılır. Yeni zarların her biri bir x ile bu çarpanların bir kısmını alır; çarpanlara ayırma tek olduğu için başka çözüm yoktur.</li>
+      <li>Bir çarpanın zarın yüz sayısına katkısı Φ<sub>d</sub>(1)'dir: d bir asalın kuvvetiyse o asal, değilse 1. Katkısı 1 olan çarpanlar yüz sayısını değiştirmeden zarlar arasında taşınabilir.</li>
+      <li>Araç bütün paylaştırmaları dener, yüz sayısı tutmayanları hemen eler, kalanlarda iki polinomun da bütün katsayılarının negatif olmadığını denetler. Negatif bir katsayı, bir sayının "eksi sayıda" yüze yazılması demektir; böyle bir zar yapılamaz.</li>
+    </ol>
+    <p class="note">Bu yöntem, kaba kuvvetle denenecek aday sayısı yerine çok daha az aday dener; çözüm kutusunun üstünde iki sayı yan yana verilir.</p>
+  </div>
+  <div>
+    <h2 class="sec">Seçili çözümün çarpanları</h2>
+    <div class="scroll"><table id="ftab"></table></div>
+    <p class="note">Kırmızı çerçeveli satırlar, standart zara göre yer değiştiren çarpanlardır.</p>
+  </div>
+</div></section>
+
+<section class="band" id="neden" style="padding-top:0"><div class="wrap two">
+  <div>
+    <span class="src">Üstteki formdaki zarlar</span>
+    <h2 class="sec">Neden olmuyor?</h2>
+    <p class="intro">Bir adayın yüz sayısı tutsa bile zarın yapılabilmesi için her sayının sıfır ya da daha fazla yüze yazılması gerekir. Polinomda negatif bir katsayı çıkarsa o aday elenir. Listeden bir adaya tıklayınca sağda katsayıları görünür.</p>
+    <p class="note" id="rejnote"></p>
+    <div class="rejs" id="rejs"></div>
+  </div>
+  <div>
+    <h2 class="sec" style="font-size:22px">Elenen adayın katsayıları</h2>
+    <p class="note">Her kutu bir yüz değerini (alt satır) ve o değerin kaç yüze yazılması gerektiğini (üst satır) gösterir. Kırmızı kutular negatif katsayılardır.</p>
+    <div id="rejdet"></div>
+  </div>
+</div></section>
+
+<section class="band coinband" id="para"><div class="wrap">
+  <span class="src">Bu bölümün kendi girdileri var</span>
+  <h2 class="sec">Madeni para ölçütü: 81 aday çift</h2>
+  <p class="note" style="max-width:80ch">p, q, r farklı asallar olsun. İki standart pqr yüzlü zarın yerine p²q² ve r² yüzlü zarlar konacaksa dört taşınabilir çarpanın (Φ<sub>pq</sub>, Φ<sub>pr</sub>, Φ<sub>qr</sub>, Φ<sub>pqr</sub>) ikişer kopyası iki zara paylaştırılır: 3⁴ = 81 aday. (a, b, c, d), p²q² yüzlü zara giden kopya sayılarıdır. Teorem 1'e göre (1, 1, 1, 1) adayının r² yüzlü zarı ancak ve ancak r lira, p ve q liralık paralarla ödenebiliyorsa yapılabilir.</p>
+  <p class="note" style="max-width:80ch"><b>Nasıl okunur:</b> Üç asal girip Sına'ya basın. Solda r tutarının ödenip ödenemediği ve bunun Teorem 1, doğrudan hesap ve ön baskıdaki lemma tarafından nasıl değerlendirildiği görünür. Sağdaki ızgaranın her hücresi bir adaydır: yeşil olanlar geçerli, A ya da B yazanlarda o zar yapılamaz. Hücreye tıklayınca zarların yüzleri altta açılır. Ana araçta aç düğmesi aynı zarları sayfanın başındaki forma taşır.</p>
+  <form id="pf" autocomplete="off">
+    <div class="grp"><b>Asal sayılar</b>
+      <label>p<input id="pp" type="number" min="2" value="3" inputmode="numeric"></label>
+      <label>q<input id="pq" type="number" min="2" value="5" inputmode="numeric"></label>
+      <label>r<input id="pr" type="number" min="2" value="11" inputmode="numeric"></label></div>
+    <button class="btn" type="submit">Sına</button>
+    <button class="btn ghost" type="button" id="popen">Ana araçta aç</button>
+  </form>
+  <div class="presets" id="ppre" style="margin-top:10px"></div>
+  <div class="status" id="pstatus" role="status"></div>
+  <div class="two" style="margin-top:8px">
+    <div>
+      <div id="pverdict"></div>
+      <div class="coins" id="coins"></div>
+      <div class="cmp" id="cmp"></div>
+      <div class="cnt" id="pcnt"></div>
+    </div>
+    <div>
+      <div class="legend"><span style="--c:var(--ok)">geçerli</span><span style="--c:light-dark(#f6dcd6,#4a2420)">yapılamaz (hücrede hangi zar: A = p²q², B = r²)</span><span class="nosw">kırmızı çerçeve: (1,1,1,1) ve (2,2,1,1)</span></div>
+      <div class="scroll"><div class="g81" id="g81"></div></div>
+      <div id="pdet" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="sabit"><div class="wrap two">
+  <div>
+    <span class="src">Bu bölümün kendi girdileri var</span>
+    <h2 class="sec">Sabitlenme: a yüzlü ve P yüzlü zarlar</h2>
+    <p class="note">a yüzlü bir zar, a'yı bölmeyen P asal yüzlü bir zarla eşleştiğinde standart dışı çözüm sayısı P büyüdükçe sabitlenir (Teorem 3). Bu sabit sayıya g(a) denir; a = p<sup>k</sup>q için g(a) = 2<sup>k</sup> − 1'dir (Teorem 4).</p>
+    <p class="note"><b>Nasıl okunur:</b> a'yı girip Çiz'e basın. Grafik, a yüzlü zarı her P asalı için ayrı ayrı çözer; çizginin düzleştiği yer g(a)'dır. Alttaki kutular eşiği, hesaplanan değeri ve teoremin öngörüsünü yan yana verir.</p>
+    <form id="gf" autocomplete="off">
+      <div class="grp"><b>Girdi</b>
+        <label>a<input id="ga" type="number" min="2" max="120" value="24" inputmode="numeric"></label>
+        <label>en büyük P<input id="gP" type="number" min="5" max="200" value="80" inputmode="numeric"></label></div>
+      <button class="btn" type="submit">Çiz</button>
+    </form>
+    <div class="presets" id="gpre" style="margin-top:10px"></div>
+    <div class="cnt" id="gcnt"></div>
+    <p class="note" id="gnote"></p>
+  </div>
+  <div>
+    <div class="fig2" id="gchart"></div>
+    <p class="note">Yatay eksen P asalı, dikey eksen standart dışı çözüm sayısı. Kesikli çizgi Teorem 3'teki eşik (taşınabilir çarpanların derecelerinin toplamı).</p>
+  </div>
+</div></section>
+
+<section class="band rollband" id="at"><div class="wrap rollgrid">
+  <div>
+    <span class="src">Çözümler bölümünde seçili çift</span>
+    <h2 class="sec">Zar at: gerçekten aynı mı?</h2>
+    <p class="note">Standart zarlar ile yukarıda seçili standart dışı çözüm aynı anda atılır. Atış sayısı arttıkça iki histogram da kuramsal dağılıma yaklaşır.</p>
+    <div id="pairs"></div>
+    <div class="btns">
+      <button class="btn" type="button" data-n="1">1 kez at</button>
+      <button class="btn" type="button" data-n="100">100 kez</button>
+      <button class="btn" type="button" data-n="1000">1000 kez</button>
+      <button class="btn ghost" type="button" id="auto" aria-pressed="false">Otomatik</button>
+      <button class="btn ghost" type="button" id="reset">Sıfırla</button>
+    </div>
+  </div>
+  <div>
+    <div class="kpis" id="kpis"></div>
+    <div class="fig3" id="rchart"></div>
+    <p class="note">Fildişi çubuklar standart zarlar, kırmızı çubuklar yeni zarlar; beyaz çizgi kuramsal olasılık.</p>
+  </div>
+</div></section>
+
+<section class="band" id="tablo"><div class="wrap two">
+  <div>
+    <span class="src">Çözümler bölümünde seçili çift</span>
+    <h2 class="sec">Toplam tablosu</h2>
+    <p class="note" id="gridnote"></p>
+    <div class="scroll"><table class="grid" id="grid"></table></div>
+  </div>
+  <div>
+    <h2 class="sec">Hangi yüz sayıları mümkün?</h2>
+    <p class="note">Yüz sayılarının çarpımı aynı kalan bütün zar çiftleri için çözüm sayısını hesaplar.</p>
+    <button class="btn ghost" type="button" id="splitbtn">Hesapla</button>
+    <div class="splits" id="splits"></div>
+  </div>
+</div></section>
+</main>
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap note">
+  Bu araç, "Farklı Yüz Sayılı Zarların Yeniden Numaralandırılmasında Siklotomik Polinomlar ve Frobenius Problemi" projesinin arama algoritmasını kullanır (TÜBİTAK 2204-A, 2027). Hesap tamamen tarayıcınızda, tam sayı aritmetiğiyle yapılır; tek sınır denenecek aday sayısıdır (en çok 3 milyon).
+</div></footer>
+<script>
+const ZarCore = (() => {
+  const cyc = new Map(), fcache = new Map();
+  const factorize = n => { const f = []; for (let p = 2; p * p <= n; p++) { if (n % p === 0) { let e = 0; while (n % p === 0) { n /= p; e++; } f.push([p, e]); } } if (n > 1) f.push([n, 1]); return f; };
+  const divisors = n => { const lo = [], hi = []; for (let i = 1; i * i <= n; i++) if (n % i === 0) { lo.push(i); if (i * i !== n) hi.unshift(n / i); } return lo.concat(hi); };
+  const isPrime = n => n >= 2 && factorize(n).length === 1 && factorize(n)[0][1] === 1;
+  const phi1 = d => { const f = factorize(d); return f.length === 1 ? f[0][0] : 1; };
+  const euler = d => factorize(d).reduce((r, [p, e]) => r * (p - 1) * p ** (e - 1), 1);
+  const mobius = n => { const f = factorize(n); return f.some(x => x[1] > 1) ? 0 : (f.length % 2 ? -1 : 1); };
+  // Φ_d = Π_{e|d} (1 − x^e)^{μ(d/e)}  (d > 1)
+  const parts = d => { if (fcache.has(d)) return fcache.get(d); const up = [], dn = []; for (const e of divisors(d)) { const m = mobius(d / e); if (m > 0) up.push(e); else if (m < 0) dn.push(e); } const r = [up, dn]; fcache.set(d, r); return r; };
+  const times1mx = (p, e) => { const r = new Array(p.length + e).fill(0); for (let i = 0; i < p.length; i++) { r[i] += p[i]; r[i + e] -= p[i]; } return r; };
+  const over1mx = (p, e) => { const n = p.length - e, q = new Array(n); for (let i = 0; i < n; i++) q[i] = p[i] + (i >= e ? q[i - e] : 0); return q; };
+  const mulCyc = (p, d, k = 1) => { const [up, dn] = parts(d); for (let j = 0; j < k; j++) { for (const e of up) p = times1mx(p, e); for (const e of dn) p = over1mx(p, e); } return p; };
+  const cyclo = d => { if (!cyc.has(d)) cyc.set(d, mulCyc([1], d)); return cyc.get(d); };
+  const faces = p => { const f = []; p.forEach((c, i) => { for (let k = 0; k < c; k++) f.push(i + 1); }); return f; };
+  const lexLE = (x, y) => { for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] < y[i]; return x.length <= y.length; };
+  const binom = (n, k) => { if (k < 0 || k > n) return 0n; let r = 1n; for (let i = 1n; i <= BigInt(k); i++) r = r * (BigInt(n) - BigInt(k) + i) / i; return r; };
+  const firstNeg = p => { const i = p.findIndex(c => c < 0); return i < 0 ? null : { i, v: p[i] }; };
+  const build = (D, cnt) => { let p = [1]; D.forEach((d, i) => { if (cnt[i]) p = mulCyc(p, d, cnt[i]); }); return p; };
+  function solve(a, b, s, t, opt = {}) {
+    const limit = opt.limit || 3e6, keepRej = opt.keepRej ?? 400;
+    if (![a, b, s, t].every(v => Number.isInteger(v) && v >= 1)) return { error: 'Yüz sayıları pozitif tam sayı olmalı.' };
+    if (s * t !== a * b) return { error: `Yeni zarların yüz sayılarının çarpımı ${a * b} olmalı; şu an ${s} × ${t} = ${s * t}.` };
+    const e = new Map();
+    for (const d of divisors(a)) if (d > 1) e.set(d, (e.get(d) || 0) + 1);
+    for (const d of divisors(b)) if (d > 1) e.set(d, (e.get(d) || 0) + 1);
+    const D = [...e.keys()].sort((x, y) => ((phi1(y) > 1) - (phi1(x) > 1)) || x - y);
+    let total = 1; for (const d of D) total *= e.get(d) + 1;
+    if (total > limit) return { error: `Bu giriş için ${total.toLocaleString('tr-TR')} seçim denenmesi gerekiyor; araç ${limit.toLocaleString('tr-TR')} ile sınırlı.` };
+    const E = D.map(d => e.get(d));
+    const T = build(D, E);
+    const sols = [], rej = [], k = new Array(D.length).fill(0); let leaves = 0, nrej = 0;
+    const rec = (i, prod) => {
+      if (s % prod !== 0) return;
+      if (i === D.length) {
+        if (prod !== s) return; leaves++;
+        const A = build(D, k), B = build(D, E.map((x, j) => x - k[j]));
+        const na = firstNeg(A), nb = firstNeg(B);
+        if (!na && !nb) sols.push({ k: k.slice(), A: faces(A), B: faces(B), pa: A, pb: B });
+        else { nrej++; if (rej.length < keepRej) rej.push({ k: k.slice(), pa: A, pb: B, na, nb }); }
+        return;
+      }
+      const ph = phi1(D[i]);
+      for (let j = 0, pr = prod; j <= E[i]; j++, pr *= ph) { k[i] = j; rec(i + 1, pr); }
+      k[i] = 0;
+    };
+    rec(0, 1);
+    let out = sols;
+    if (s === t) out = sols.filter(x => lexLE(x.A, x.B));
+    const inc = x => x.every((v, i) => v === i + 1);
+    out.forEach(x => { x.standard = ((s === a && t === b) || (s === b && t === a)) && inc(x.A) && inc(x.B); });
+    out.sort((x, y) => (y.standard - x.standard));
+    return { a, b, s, t, D, E, e: Object.fromEntries(e), phi1: Object.fromEntries(D.map(d => [d, phi1(d)])), total, leaves, sols: out, rej, nrej, dist: T, brute: binom(a + b + s - 3, s) };
+  }
+  // pqr problemi: p²q² ve r² yüzlü adaylar; (a,b,c,d) = p²q² zarına giden Φpq, Φpr, Φqr, Φpqr kopyaları
+  function pqr(p, q, r) {
+    const F = [p * q, p * r, q * r, p * q * r], out = [];
+    const baseA = mulCyc(mulCyc([1], p, 2), q, 2), baseB = mulCyc([1], r, 2);
+    for (let i = 0; i < 81; i++) {
+      const c = [Math.floor(i / 27) % 3, Math.floor(i / 9) % 3, Math.floor(i / 3) % 3, i % 3];
+      let A = baseA, B = baseB;
+      F.forEach((d, j) => { if (c[j]) A = mulCyc(A, d, c[j]); if (2 - c[j]) B = mulCyc(B, d, 2 - c[j]); });
+      out.push({ c, A, B, na: firstNeg(A), nb: firstNeg(B) });
+    }
+    return out;
+  }
+  const payable = (n, p, q) => { for (let x = 0; x * p <= n; x++) if ((n - x * p) % q === 0) return [x, (n - x * p) / q]; return null; };
+  return { solve, pqr, payable, cyclo, divisors, phi1, euler, factorize, isPrime, faces };
+})();
+{
+const $ = id => document.getElementById(id);
+const sub = n => String(n).replace(/\d/g, c => '₀₁₂₃₄₅₆₇₈₉'[c]);
+const sup = n => String(n).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const fmt = n => typeof n === 'bigint' ? n.toLocaleString('tr-TR') : Number(n).toLocaleString('tr-TR');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const big = n => { const t = n.toString(); return [fmt(n), t.length > 12 ? t.length + ' basamaklı' : '']; };
+const PRESETS = [['Sicherman: 6 + 6',6,6,6,6],['6 + 6 → 4 ve 9',6,6,4,9],['6 + 6 → 2 ve 18',6,6,2,18],['Rusin: 6 + 5',6,5,6,5],["12 + 7 (raporun Tablo 7'si)",12,7,12,7],['8 + 8',8,8,8,8],['165 + 165 → 225 ve 121: (3, 5, 11)',165,165,225,121],['42 + 42 → 36 ve 49: (2, 3, 7)',42,42,36,49]];
+const NAMES = {'6,6,6,6': 'Sicherman zarları', '6,5,6,5': "Rusin'in zarları"};
+let R = null, sel = 0, rsel = 0;
+$('presets').innerHTML = PRESETS.map((p, i) => `<button class="chip" type="button" data-i="${i}">${esc(p[0])}</button>`).join('');
+$('presets').addEventListener('click', ev => { const b = ev.target.closest('button[data-i]'); if (!b) return; const p = PRESETS[+b.dataset.i]; ['a','b','s','t'].forEach((k, j) => { $(k).value = p[j + 1]; }); run(); });
+const polyStr = p => { const terms = []; for (let i = p.length - 1; i >= 0; i--) { const c = p[i]; if (!c) continue; const sg = c < 0 ? '−' : '+'; const m = Math.abs(c); const body = i === 0 ? String(m) : (m === 1 ? '' : m) + (i === 1 ? 'x' : 'x' + sup(i)); terms.push(sg + ' ' + body); } let s = terms.join(' ').replace(/^\+ /, '').replace(/^− /, '−'); return s.length > 46 ? s.slice(0, 44) + ' … (derece ' + (p.length - 1) + ')' : s; };
+const facText = (D, k, e, who) => { const parts = D.map((d, i) => { const n = who === 'A' ? k[i] : e[d] - k[i]; return n === 0 ? '' : 'Φ' + sub(d) + (n > 1 ? sup(n) : ''); }).filter(Boolean); return 'x' + (parts.length ? '·' + parts.join('·') : ''); };
+const dice = arr => arr.length <= 36 ? arr.map(v => `<span class="die${v > 99 ? ' w' : ''}">${v}</span>`).join('') : `<div class="long">${arr.join(', ')}</div>`;
+const cell = (c, i) => `<span class="cf${c < 0 ? ' neg' : c === 0 ? ' z' : ''}" title="${i + 1} sayısı ${c} yüze yazılmalı">${String(c).replace("-", "−")}<i>${i + 1}</i></span>`;
+function strip(p) {
+  const n = p.length; if (n <= 120) return `<div class="coefs">${p.map(cell).join('')}</div>`;
+  const f = p.findIndex(c => c < 0), m = f < 0 ? 0 : f, lo = Math.max(0, m - 30), hi = Math.min(n, lo + 70), out = [];
+  if (lo > 0) out.push(`<span class="cf gap">… ${lo} katsayı</span>`);
+  for (let i = lo; i < hi; i++) out.push(cell(p[i], i));
+  if (hi < n) out.push(`<span class="cf gap">… ${n - hi} katsayı daha</span>`);
+  return `<div class="coefs">${out.join('')}</div>`;
+}
+const negText = (ng, faces) => `${faces} yüzlü zarda ${ng.i + 1} sayısı ${ng.v} yüze yazılmalı`.replace(/-/g, "−");
+
+function clearMain(msg) { $('status').textContent = msg; R = null; ['sols','figs','more','ftab','grid','rejs','rejdet'].forEach(k => { $(k).innerHTML = ''; }); $('gridnote').textContent = ''; $('rejnote').textContent = ''; $('chartsub').textContent = ''; draw(); resetRoll(); }
+function run(ev) {
+  if (ev) ev.preventDefault();
+  const [a, b, s, t] = ['a','b','s','t'].map(k => parseInt($(k).value, 10));
+  if (a > 5000 || b > 5000) return clearMain('Standart zarlar için en çok 5000 yüz girilebilir.');
+  const r = ZarCore.solve(a, b, s, t);
+  if (r.error) return clearMain(r.error);
+  $('status').textContent = '';
+  try { localStorage.setItem('zarbulucu', JSON.stringify([a, b, s, t])); } catch (e) {}
+  R = r; sel = 0; rsel = 0; render();
+}
+function render() {
+  const r = R, ns = r.sols.filter(x => !x.standard).length;
+  const [bv, bl] = big(r.brute);
+  $('figs').innerHTML = [[fmt(r.sols.length), 'çözüm (' + ns + ' standart dışı)', ''], [fmt(r.total), 'aday denendi (bu yöntemle)', ''], [bv, 'aday kaba kuvvetle denenirdi' + (bl ? ' (' + bl + ')' : ''), bv.length > 14 ? (bv.length > 60 ? 'xl' : 'wide') : '']].map(([v, l, w]) => `<div class="fig1${w ? ' wide ' + w : ''}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  const show = r.sols.slice(0, 40);
+  $('sols').innerHTML = show.length ? show.map((x, i) => `<button class="sol" type="button" data-i="${i}" aria-pressed="${i === sel}"><h3>${x.standard ? 'Standart zarlar' : esc(NAMES[[r.a, r.b, r.s, r.t].join()] || 'Çözüm ' + (i + 1))} <span class="tag${x.standard ? '' : ' ns'}">${x.standard ? 'standart' : 'standart dışı'}</span></h3><div class="row"><span class="who">${r.s} yüzlü</span>${dice(x.A)}</div><div class="row"><span class="who">${r.t} yüzlü</span>${dice(x.B)}</div><div class="facs">${esc(facText(r.D, x.k, r.e, 'A'))} &nbsp;·&nbsp; ${esc(facText(r.D, x.k, r.e, 'B'))}</div></button>`).join('') : `<div class="sol" style="cursor:default"><h3>Çözüm yok</h3><p>Bu yüz sayılarıyla, standart zarlarla aynı dağılımı veren zar çifti yoktur. Nedenini aşağıdaki "Neden olmuyor?" bölümünde görebilirsiniz.</p></div>`;
+  $('more').innerHTML = r.sols.length > 40 ? `<p class="note" style="color:#f3d9de">İlk 40 çözüm gösteriliyor; tamamı Kopyala düğmesiyle alınabilir.</p>` : '';
+  $('chartsub').textContent = `Bütün çözümlerde aynı: ${r.a} ve ${r.b} yüzlü standart zarlarda ${fmt(r.a * r.b)} durumun toplamlara dağılışı.`;
+  draw(); detail(); renderRej(); resetRoll();
+}
+function detail() {
+  const r = R; if (!r || !r.sols.length) { $('ftab').innerHTML = ''; $('grid').innerHTML = ''; $('gridnote').textContent = ''; return; }
+  const x = r.sols[sel], sk = r.D.map(d => (r.a % d === 0 ? 1 : 0));
+  $('ftab').innerHTML = '<thead><tr><th>Çarpan</th><th>Polinom</th><th>Φ(1)</th><th>Toplam</th><th>' + r.s + ' yüzlüye</th><th>' + r.t + ' yüzlüye</th><th>Tür</th></tr></thead><tbody>' + r.D.map((d, i) => { const moved = r.s === r.a && r.t === r.b && x.k[i] !== sk[i]; return `<tr><td>Φ${sub(d)}</td><td>${esc(polyStr(ZarCore.cyclo(d)))}</td><td class="n">${r.phi1[d]}</td><td class="n">${r.e[d]}</td><td class="n">${x.k[i]}</td><td class="n">${r.e[d] - x.k[i]}</td><td><span class="kind${moved ? ' mv' : ''}">${r.phi1[d] > 1 ? 'asal kuvveti' : 'taşınabilir'}</span></td></tr>`; }).join('') + '</tbody>';
+  if (x.A.length * x.B.length > 225) { $('grid').innerHTML = ''; $('gridnote').textContent = 'Tablo yalnızca en çok 225 hücreli zar çiftleri için gösterilir.'; return; }
+  $('gridnote').textContent = `Seçili çözüm: satırlar ${r.s} yüzlü zarın, sütunlar ${r.t} yüzlü zarın yüzleri; hücreler toplamdır.`;
+  $('grid').innerHTML = '<thead><tr><th>+</th>' + x.B.map(v => `<th>${v}</th>`).join('') + '</tr></thead><tbody>' + x.A.map(u => `<tr><th>${u}</th>` + x.B.map(v => `<td>${u + v}</td>`).join('') + '</tr>').join('') + '</tbody>';
+}
+function renderRej() {
+  const r = R; if (!r) return;
+  const valid = r.leaves - r.nrej;
+  $('rejnote').textContent = `${fmt(r.total)} adaydan ${fmt(r.total - r.leaves)} tanesi yüz sayısı tutmadığı için hemen elendi. Yüz sayısı tutan ${fmt(r.leaves)} adaydan ${fmt(valid)} tanesi geçerli, ${fmt(r.nrej)} tanesi negatif katsayı yüzünden elendi.` + (r.s === r.t ? ' (İki zarın yüz sayısı aynı olduğunda her çift iki sırayla sayılır.)' : '') + (r.nrej > r.rej.length ? ` İlk ${r.rej.length} tanesi listeleniyor.` : '');
+  if (!r.rej.length) { $('rejs').innerHTML = '<p class="note">Yüz sayısı tutan bütün adaylar geçerli; negatif katsayı yüzünden elenen aday yok.</p>'; $('rejdet').innerHTML = '<p class="note">Bu girişte elenen aday yok. Örneğin 6 + 6 → 2 ve 18 ya da 165 + 165 → 225 ve 121 hazır seçimlerini deneyin.</p>'; return; }
+  $('rejs').innerHTML = r.rej.map((x, i) => `<button class="rej" type="button" data-i="${i}" aria-pressed="${i === rsel}">${esc(facText(r.D, x.k, r.e, 'A'))} · ${esc(facText(r.D, x.k, r.e, 'B'))}<small class="why">${esc(x.na ? negText(x.na, r.s) : negText(x.nb, r.t))}</small></button>`).join('');
+  rejDetail();
+}
+function rejDetail() {
+  const r = R; if (!r || !r.rej.length) return; const x = r.rej[rsel];
+  const part = (p, ng, n, who) => `<h3 style="font-size:17px;margin-top:8px">${n} yüzlü zar: ${esc(facText(r.D, x.k, r.e, who))}</h3><p class="${ng ? 'why' : 'note'}" style="margin:4px 0">${ng ? esc(negText(ng, n)) + '. Bu zar yapılamaz.' : 'Bütün katsayılar negatif değil; bu zar tek başına yapılabilir.'}</p>${strip(p)}`;
+  $('rejdet').innerHTML = part(x.pa, x.na, r.s, 'A') + part(x.pb, x.nb, r.t, 'B');
+}
+function draw() {
+  const box = $('chart'); const W = box.clientWidth, H = box.clientHeight;
+  if (!R || !W) { box.innerHTML = ''; return; }
+  const d = R.dist, n = d.length, mx = Math.max(...d), L = 34, B = 26, T = 18, bw = (W - L - 8) / n;
+  const yv = v => T + (H - T - B) * (1 - v / mx);
+  const step = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L) / 40))));
+  let g = '';
+  [0, mx].forEach(v => { g += `<line x1="${L}" x2="${W - 4}" y1="${yv(v)}" y2="${yv(v)}" stroke="rgba(255,255,255,.25)"/><text x="${L - 6}" y="${yv(v) + 4}" text-anchor="end" font-size="12" fill="#f3d9de">${v}</text>`; });
+  if (n > 300) g += `<path d="M${L},${yv(0)} ${d.map((v, i) => `L${(L + (i + 0.5) * bw).toFixed(1)},${yv(v).toFixed(1)}`).join(' ')} L${L + n * bw},${yv(0)} Z" fill="#fbf6ec"/>`;
+  d.forEach((v, i) => { const x = L + i * bw; if (n <= 300) g += `<rect x="${x + bw * 0.12}" y="${yv(v)}" width="${Math.max(1, bw * 0.76)}" height="${Math.max(0, H - B - yv(v))}" rx="${Math.min(4, bw * 0.2)}" fill="${mx === v ? 'var(--acc)' : '#fbf6ec'}"><title>Toplam ${i + 2}: ${v} durum</title></rect>`; if (i % step === 0 || i === n - 1) g += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#f3d9de">${i + 2}</text>`; });
+  const im = d.indexOf(mx), il = d.lastIndexOf(mx), mid = (im + il) / 2;
+  const lab = im === il ? `en sık toplam: ${im + 2}` : `en sık toplamlar: ${im + 2}–${il + 2}`;
+  g += `<text x="${Math.min(W - 70, Math.max(L + 70, L + mid * bw + bw / 2))}" y="${T - 4}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">${lab}</text>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Toplamların dağılımı">${g}</svg>`;
+}
+
+/* madeni para ölçütü */
+const PPRE = [[3,5,7,'(3, 5, 7): 7 ödenemez'],[3,5,11,'(3, 5, 11): en küçük karşı örnek'],[2,3,7,'(2, 3, 7): (2,2,1,1) de geçerli'],[2,5,3,'(2, 5, 3)'],[5,7,23,'(5, 7, 23): Frobenius sayısı'],[5,7,29,'(5, 7, 29)']];
+const ALWAYS = ['2000','2011','2022','2101','2111','2112','2122','2202','2212','2222'];
+let PS = null, psel = 40;
+$('ppre').innerHTML = PPRE.map((p, i) => `<button class="chip" type="button" data-i="${i}">${esc(p[3])}</button>`).join('');
+$('ppre').addEventListener('click', ev => { const b = ev.target.closest('button[data-i]'); if (!b) return; const p = PPRE[+b.dataset.i]; $('pp').value = p[0]; $('pq').value = p[1]; $('pr').value = p[2]; runP(); });
+function runP(ev) {
+  if (ev) ev.preventDefault();
+  let p = parseInt($('pp').value, 10), q = parseInt($('pq').value, 10); const r = parseInt($('pr').value, 10);
+  const fail = m => { $('pstatus').textContent = m; PS = null; ['pverdict','coins','cmp','pcnt','g81','pdet'].forEach(k => { $(k).innerHTML = ''; }); };
+  if (![p, q, r].every(ZarCore.isPrime)) return fail('p, q ve r asal sayı olmalı.');
+  if (p === q || p === r || q === r) return fail('p, q ve r birbirinden farklı olmalı.');
+  if (p > q) { [p, q] = [q, p]; $('pp').value = p; $('pq').value = q; }
+  if (p * q * r > 30000) return fail('Bu bölümde pqr en çok 30.000 olabilir.');
+  $('pstatus').textContent = '';
+  try { localStorage.setItem('zarbulucu-pqr', JSON.stringify([p, q, r])); } catch (e) {}
+  PS = { p, q, r, res: ZarCore.pqr(p, q, r) }; psel = 40; renderP();
+}
+const lab4 = c => '(' + c.join(', ') + ')';
+function renderP() {
+  const { p, q, r, res } = PS, pay = ZarCore.payable(r, p, q), F = p * q - p - q;
+  const eq = pay ? [pay[0] ? `${pay[0]}·${p}` : '', pay[1] ? `${pay[1]}·${q}` : ''].filter(Boolean).join(' + ') : '';
+  $('pverdict').innerHTML = `<p class="verdict ${pay ? 'yes' : 'no'}">${pay ? `${r} lira ödenebilir: ${r} = ${eq}` : `${r} lira, ${p} ve ${q} liralık paralarla ödenemez`}</p><p class="note">Altın renkli daireler ${p} ve ${q} liralık paralarla ödenebilen tutarlardır; kırmızı çerçeveli olan r = ${r}. Ödenemeyen en büyük tutar pq − p − q = ${F}; ondan büyük her tutar ödenebilir.</p>`;
+  const M = Math.min(Math.max(F + 1, r), 90);
+  $('coins').innerHTML = Array.from({ length: M + 1 }, (_, n) => `<span class="coin${ZarCore.payable(n, p, q) ? ' p' : ''}${n === r ? ' r' : ''}" title="${n} lira">${n}</span>`).join('') + (r > M ? `<span class="note" style="align-self:center">… r = ${r}</span>` : '');
+  const c1 = res[40], real = !c1.nb, lemma = p === 2 && r > q;
+  $('cmp').innerHTML = `<div><span class="note">Teorem 1 (madeni para ölçütü)</span><b>${pay ? 'yapılabilir' : 'yapılamaz'}</b><span class="note">(1, 1, 1, 1) adayının r² yüzlü zarı</span></div><div><span class="note">Doğrudan hesap</span><b>${real ? 'yapılabilir' : 'yapılamaz'}</b><span class="note">${real ? 'bütün katsayılar negatif değil' : esc(negText(c1.nb, r * r))}</span></div><div class="${lemma !== real ? 'bad' : ''}"><span class="note">Ön baskı (Fiore vd., 2026, Lemma 6.6)</span><b>${lemma ? 'yapılabilir' : 'yapılamaz'}</b><span class="note">${lemma !== real ? '' : 'bu üçlüde doğru sonuç veriyor'}</span>${lemma !== real ? '<br><span class="flag">Bu üçlü lemmaya karşı örnek</span>' : ''}</div>`;
+  const ok = x => !x.na && !x.nb, key = x => x.c.join('');
+  const al = res.filter(x => ALWAYS.includes(key(x))), rest = res.filter(x => !ALWAYS.includes(key(x)) && key(x) !== '1111' && key(x) !== '2211');
+  $('pcnt').innerHTML = [[res.filter(ok).length + ' / 81', 'geçerli aday'], [al.filter(ok).length + ' / 10', 'her zaman geçerli aday'], [ok(res[40]) ? 'geçerli' : 'geçersiz', '(1, 1, 1, 1)'], [ok(res[76]) ? 'geçerli' : 'geçersiz', '(2, 2, 1, 1): p = 2 ve r, q\'ya bölünce kalan 1 ise'], [rest.filter(ok).length + ' / 69', 'kalan adaylar']].map(([v, l]) => `<div><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+  let g = '<span></span>';
+  for (let c = 0; c < 3; c++) for (let d = 0; d < 3; d++) g += `<span class="h">c,d<br>${c},${d}</span>`;
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) {
+    g += `<span class="h">a,b ${a},${b}</span>`;
+    for (let c = 0; c < 3; c++) for (let d = 0; d < 3; d++) {
+      const i = a * 27 + b * 9 + c * 3 + d, x = res[i], k = key(x), txt = ok(x) ? '✓' : (x.na ? 'A' : '') + (x.nb ? 'B' : '');
+      g += `<button class="c81 ${ok(x) ? 'ok' : 'fa'}${k === '1111' || k === '2211' ? ' sp' : ''}" type="button" data-i="${i}" aria-pressed="${i === psel}" aria-label="${lab4(x.c)} ${ok(x) ? 'geçerli' : 'yapılamaz'}">${txt}</button>`;
+    }
+  }
+  $('g81').innerHTML = g; pDetail();
+}
+function pDetail() {
+  const { p, q, r, res } = PS, x = res[psel], A = ZarCore.faces(x.A), B = ZarCore.faces(x.B), nA = p * p * q * q, nB = r * r;
+  const hd = `<h3 style="font-size:20px">${lab4(x.c)} adayı: ${!x.na && !x.nb ? '<span style="color:var(--ok)">geçerli</span>' : '<span style="color:var(--acc)">yapılamaz</span>'}</h3>`;
+  const one = (P, ng, n, F) => `<p style="margin:8px 0 2px"><b>${n} yüzlü zar</b> ${ng ? `<span class="why">${esc(negText(ng, n))}</span>` : ''}</p>${ng ? strip(P) : `<div class="long">${F.length <= 60 ? F.join(', ') : F.slice(0, 60).join(', ') + ` … (${F.length} yüz)`}</div>`}`;
+  $('pdet').innerHTML = hd + one(x.A, x.na, nA, A) + one(x.B, x.nb, nB, B);
+}
+$('g81').addEventListener('click', ev => { const b = ev.target.closest('button[data-i]'); if (!b) return; psel = +b.dataset.i; document.querySelectorAll('.c81').forEach(e => e.setAttribute('aria-pressed', String(+e.dataset.i === psel))); pDetail(); });
+$('pf').addEventListener('submit', runP);
+$('popen').addEventListener('click', () => { if (!PS) return; const { p, q, r } = PS; $('a').value = $('b').value = p * q * r; $('s').value = p * p * q * q; $('t').value = r * r; run(); document.getElementById('cozumler').scrollIntoView({ behavior: 'smooth' }); });
+
+/* sabitlenme */
+const GPRE = [6, 12, 24, 30, 42, 48, 60];
+$('gpre').innerHTML = GPRE.map(a => `<button class="chip" type="button" data-a="${a}">a = ${a}</button>`).join('');
+$('gpre').addEventListener('click', ev => { const b = ev.target.closest('button[data-a]'); if (!b) return; $('ga').value = b.dataset.a; runG(); });
+let gJob = 0, GS = null;
+function predict(a) {
+  const f = ZarCore.factorize(a);
+  if (f.length === 1) return [0, 'a bir asalın kuvveti: taşınabilir çarpan yok (Teorem 3 iii)'];
+  if (f.length === 2 && (f[0][1] === 1 || f[1][1] === 1)) { const k = f[0][1] === 1 ? f[1][1] : f[0][1]; return [2 ** k - 1, `a = p${k > 1 ? sup(k) : ''}q, g(a) = 2${sup(k)} − 1 (Teorem 4)`]; }
+  if (f.length === 3 && f.every(x => x[1] === 1)) return [9, 'a = pqr, g(a) = 9 (Sanı 2)'];
+  if (f.length === 2 && f[0][1] === 2 && f[1][1] === 2) return [12, 'a = p²q², g(a) = 12 (Sanı 2)'];
+  return [null, 'Bu yapı için genel bir formül bilinmiyor; değer hesapla bulunur.'];
+}
+async function runG(ev) {
+  if (ev) ev.preventDefault();
+  const a = parseInt($('ga').value, 10), Pm = parseInt($('gP').value, 10);
+  if (!(a >= 2 && a <= 120) || !(Pm >= 5 && Pm <= 200)) { $('gnote').textContent = 'a, 2 ile 120 arasında; en büyük P, 5 ile 200 arasında olmalı.'; return; }
+  const job = ++gJob, th = ZarCore.divisors(a).filter(d => d > 1 && ZarCore.phi1(d) === 1).reduce((s, d) => s + ZarCore.euler(d), 0);
+  GS = { a, Pm, th, pts: [] };
+  for (let P = 2; P <= Pm; P++) {
+    if (!ZarCore.isPrime(P) || a % P === 0) continue;
+    const r = ZarCore.solve(a, P, a, P, { keepRej: 0 });
+    if (r.error) { $('gnote').textContent = r.error; break; }
+    GS.pts.push([P, r.sols.length - 1]);
+    drawG(); await new Promise(res => setTimeout(res, 0)); if (job !== gJob) return;
+  }
+  const pts = GS.pts; if (!pts.length) return;
+  const g = pts[pts.length - 1][1]; let st = pts.length - 1; while (st > 0 && pts[st - 1][1] === g) st--;
+  const [pv, pt] = predict(a), past = pts.some(([P]) => P > th);
+  $('gcnt').innerHTML = [[th, 'Teorem 3 eşiği'], [past ? g : '?', 'hesaplanan g(' + a + ')'], [pv === null ? '—' : pv, 'formülün öngörüsü'], [past ? 'P = ' + pts[st][0] : '—', 'sabitlenmenin başladığı P']].map(([v, l]) => `<div><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+  $('gnote').textContent = pt + '.' + (past ? (pv !== null ? (pv === g ? ' Hesap öngörüyle aynı.' : ' Hesap öngörüden farklı!') : '') + (pts[st][0] < th ? ' Sabitlenme eşikten önce başlıyor: eşik yeterli ama gerekli değil.' : '') : ` En büyük P eşiği (${th}) geçmiyor; daha büyük bir P girin.`);
+}
+function drawG() {
+  const box = $('gchart'), W = box.clientWidth, H = box.clientHeight; if (!GS || !W) { box.innerHTML = ''; return; }
+  const { Pm, th, pts } = GS, L = 40, Rr = 14, T = 20, B = 32, my = Math.max(1, ...pts.map(x => x[1])) * 1.15;
+  const xv = P => L + (W - L - Rr) * (P - 2) / (Pm - 2), yv = v => T + (H - T - B) * (1 - v / my);
+  let g = '';
+  [0, Math.round(my / 2), Math.floor(my)].forEach(v => { g += `<line x1="${L}" x2="${W - Rr}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${yv(v) + 4}" text-anchor="end" font-size="12" fill="var(--quiet)">${v}</text>`; });
+  for (let P = 10; P <= Pm; P += Pm > 100 ? 20 : 10) g += `<text x="${xv(P)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="var(--quiet)">${P}</text>`;
+  if (th >= 2 && th <= Pm) g += `<line x1="${xv(th)}" x2="${xv(th)}" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${xv(th) + 5}" y="${T + 10}" font-size="12" fill="var(--ink)">eşik ${th}</text>`;
+  if (pts.length) g += `<polyline points="${pts.map(([P, v]) => xv(P).toFixed(1) + ',' + yv(v).toFixed(1)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2"/>` + pts.map(([P, v]) => `<circle cx="${xv(P)}" cy="${yv(v)}" r="3.5" fill="var(--acc)"><title>P = ${P}: ${v} standart dışı çözüm</title></circle>`).join('');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Standart dışı çözüm sayısının P ile değişimi">${g}</svg>`;
+}
+$('gf').addEventListener('submit', runG);
+
+/* zar at */
+let RS = null, timer = null;
+function resetRoll() {
+  stopAuto();
+  if (!R || !R.sols.length) { RS = null; $('pairs').innerHTML = '<p class="note">Önce yukarıda bir çözüm bulun.</p>'; $('kpis').innerHTML = ''; $('rchart').innerHTML = ''; return; }
+  let x = R.sols[sel]; if (x.standard) x = R.sols.find(y => !y.standard) || x;
+  const std = [Array.from({ length: R.a }, (_, i) => i + 1), Array.from({ length: R.b }, (_, i) => i + 1)];
+  const n = R.a + R.b + 1, tot = R.a * R.b;
+  RS = { P: [std, [x.A, x.B]], c: [new Array(n).fill(0), new Array(n).fill(0)], n: 0, last: null, th: R.dist.map(v => v / tot), name: x.standard ? 'Standart zarlar (standart dışı çözüm yok)' : 'Yeni zarlar' };
+  renderRoll();
+}
+function roll(k) {
+  if (!RS) return;
+  for (let j = 0; j < k; j++) { const l = RS.P.map(pr => pr.map(f => f[Math.floor(Math.random() * f.length)])); l.forEach((d, i) => { RS.c[i][d[0] + d[1]]++; }); RS.n++; RS.last = l; }
+  renderRoll();
+}
+function renderRoll() {
+  const s = RS, names = ['Standart zarlar', s.name];
+  $('pairs').innerHTML = s.P.map((pr, i) => `<div class="pair"><h3>${esc(names[i])} <span class="tag${i ? ' ns' : ''}">${pr[0].length} ve ${pr[1].length} yüzlü</span></h3><div class="now">${s.last ? `<span class="big${i ? ' alt' : ''}">${s.last[i][0]}</span><span class="big${i ? ' alt' : ''}">${s.last[i][1]}</span><span class="sum">= ${s.last[i][0] + s.last[i][1]}</span>` : '<span class="note">Henüz atış yok.</span>'}</div>${pr[0].length + pr[1].length <= 24 ? `<div class="facs">${pr.map(f => f.join(' ')).join(' &nbsp;|&nbsp; ')}</div>` : ''}</div>`).join('');
+  let md = 0; if (s.n) for (let t = 2; t < s.c[0].length; t++) md = Math.max(md, Math.abs(s.c[0][t] - s.c[1][t]) / s.n);
+  $('kpis').innerHTML = `<div><b>${fmt(s.n)}</b><span>atış</span></div><div><b>${s.n ? (md * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) : '—'}</b><span>iki takım arasındaki en büyük fark (yüzde puan)</span></div>`;
+  drawR();
+}
+function drawR() {
+  const box = $('rchart'), W = box.clientWidth, H = box.clientHeight; if (!RS || !W) { box.innerHTML = ''; return; }
+  const s = RS, n = s.th.length, L = 40, T = 10, B = 26, bw = (W - L - 6) / n;
+  const f = i => s.n ? s.c.map(c => c[i + 2] / s.n) : [0, 0];
+  let my = Math.max(...s.th); for (let i = 0; i < n; i++) my = Math.max(my, ...f(i)); my *= 1.1;
+  const yv = v => T + (H - T - B) * (1 - v / my), step = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L) / 34))));
+  let g = '';
+  [0, my / 2, my].forEach(v => { g += `<line x1="${L}" x2="${W - 4}" y1="${yv(v)}" y2="${yv(v)}" stroke="rgba(255,255,255,.2)"/><text x="${L - 6}" y="${yv(v) + 4}" text-anchor="end" font-size="12" fill="#f3d9de">%${(v * 100).toFixed(1)}</text>`; });
+  for (let i = 0; i < n; i++) {
+    const x = L + i * bw, [a, b] = f(i), w = Math.max(0.5, bw * 0.38);
+    g += `<rect x="${x + bw * 0.1}" y="${yv(a)}" width="${w}" height="${H - B - yv(a)}" fill="#fbf6ec"/><rect x="${x + bw * 0.1 + w}" y="${yv(b)}" width="${w}" height="${H - B - yv(b)}" fill="var(--acc)"/>`;
+    if (i % step === 0 || i === n - 1) g += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#f3d9de">${i + 2}</text>`;
+  }
+  g += `<polyline points="${s.th.map((v, i) => (L + (i + 0.5) * bw).toFixed(1) + ',' + yv(v).toFixed(1)).join(' ')}" fill="none" stroke="#fff" stroke-width="2"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Atış histogramları">${g}</svg>`;
+}
+function stopAuto() { if (timer) { clearInterval(timer); timer = null; } $('auto').setAttribute('aria-pressed', 'false'); }
+document.querySelector('.rollband .btns').addEventListener('click', ev => { const b = ev.target.closest('button[data-n]'); if (b) roll(+b.dataset.n); });
+$('auto').addEventListener('click', () => { if (timer) return stopAuto(); timer = setInterval(() => roll(5), 120); $('auto').setAttribute('aria-pressed', 'true'); });
+$('reset').addEventListener('click', resetRoll);
+
+/* genel */
+const chartObserver = new ResizeObserver(() => { draw(); drawG(); drawR(); });
+['chart', 'gchart', 'rchart'].forEach(k => chartObserver.observe($(k)));
+$('sols').addEventListener('click', ev => { const b = ev.target.closest('button.sol'); if (!b) return; sel = +b.dataset.i; document.querySelectorAll('button.sol').forEach(e => e.setAttribute('aria-pressed', String(+e.dataset.i === sel))); detail(); resetRoll(); });
+$('rejs').addEventListener('click', ev => { const b = ev.target.closest('button.rej'); if (!b) return; rsel = +b.dataset.i; document.querySelectorAll('button.rej').forEach(e => e.setAttribute('aria-pressed', String(+e.dataset.i === rsel))); rejDetail(); });
+$('f').addEventListener('submit', run);
+$('copy').addEventListener('click', async () => { if (!R) return; const txt = R.sols.map((x, i) => `${x.standard ? 'Standart' : 'Çözüm ' + (i + 1)}: [${x.A.join(', ')}] + [${x.B.join(', ')}]`).join('\n'); try { await navigator.clipboard.writeText(txt); $('status').textContent = 'Çözümler kopyalandı.'; } catch (e) { $('status').textContent = 'Tarayıcı kopyalamaya izin vermedi.'; } });
+$('splitbtn').addEventListener('click', () => {
+  const a = parseInt($('a').value, 10), b = parseInt($('b').value, 10), N = a * b, out = [];
+  for (let s = 2; s * s <= N; s++) { if (N % s) continue; const r = ZarCore.solve(a, b, s, N / s, { limit: 4e5, keepRej: 0 }); out.push(r.error ? `<span class="chip">${s} × ${N / s}: çok büyük</span>` : `<button class="chip" type="button" data-s="${s}" data-t="${N / s}">${s} ve ${N / s} yüzlü: ${r.sols.length} çözüm</button>`); }
+  $('splits').innerHTML = out.join('') || '<span class="note">Uygun bölen yok.</span>';
+});
+$('splits').addEventListener('click', ev => { const b = ev.target.closest('button[data-s]'); if (!b) return; $('s').value = b.dataset.s; $('t').value = b.dataset.t; run(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('bigbtn').addEventListener('click', () => { const on = document.documentElement.classList.toggle('sergi'); $('bigbtn').setAttribute('aria-pressed', String(on)); try { localStorage.setItem('zarbulucu-big', on ? '1' : ''); } catch (e) {} });
+try { const v = JSON.parse(localStorage.getItem('zarbulucu') || 'null'); if (Array.isArray(v) && v.length === 4) ['a','b','s','t'].forEach((k, j) => { $(k).value = v[j]; }); } catch (e) {}
+try { const v = JSON.parse(localStorage.getItem('zarbulucu-pqr') || 'null'); if (Array.isArray(v) && v.length === 3) ['pp','pq','pr'].forEach((k, j) => { $(k).value = v[j]; }); } catch (e) {}
+try { if (localStorage.getItem('zarbulucu-big')) { document.documentElement.classList.add('sergi'); $('bigbtn').setAttribute('aria-pressed', 'true'); } } catch (e) {}
+run(); runP(); runG();
+}
+</script>
+</body>
+</html>
