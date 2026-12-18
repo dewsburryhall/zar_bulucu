@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zarların gizli düzeni</title>
+<meta name="claude:search" content="Zarların ve madeni paraların gizli düzenini anlatan etkileşimli bir görselleştirme sayfası. Madeni paralarla ödenemeyen tutarları kutupsal koordinatlarda yakınlaştırılabilir bir galaksi olarak çizer; ayrıca zar polinomlarının birim çember üzerindeki sıfırlarını, ödeme sayısının dalgalarla kurulmasını, ödenebilir tutarların ızgarasını ve asal üçlülerin ışın desenini koyu zemin üzerinde parlayan noktalarla canlandırır. Her bölüm basit bir örnekle ve resmin üzerine yazılmış açıklamalarla anlatılır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080d;--bg2:#0e1018;--card:#121522;--ink:#f1f3f8;--quiet:#9aa1b5;--line:#252a3a;--a:#4b9bff;--b:#ff7a59;--hi:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6.5vw,76px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:20px;font-family:Inter,sans-serif;font-weight:600;line-height:1.3}
+i,.m{font-family:Spectral,Georgia,serif;font-style:italic}
+p{margin:.55em 0;max-width:68ch}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.q{color:var(--quiet)}
+.A{color:var(--a)}.B{color:var(--b)}.H{color:var(--hi)}
+.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:center;overflow:hidden;padding-inline:max(5vw,16px);background:radial-gradient(ellipse at 70% 50%,#13203d 0,#07080d 62%)}
+#heroC{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:transparent}
+.hero .txt{position:relative;max-width:560px;padding-block:60px}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:#cfd5e4;margin-top:18px}
+.pill{display:inline-block;margin-top:22px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(7,8,13,.7);font-size:15px;color:var(--quiet)}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:22px;overflow-x:auto;padding:14px max(5vw,16px);background:rgba(7,8,13,.88);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);font-size:15px}
+.nav a{color:var(--quiet);text-decoration:none;flex:none}.nav a:hover{color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:28px}
+.kicker{font-size:15px;color:var(--hi);margin-bottom:10px;font-weight:600}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.idea b{color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:880px){.head,.stage,.cmp{grid-template-columns:minmax(0,1fr)!important}}
+canvas{display:block;width:100%;border-radius:18px;background:#05060a;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(75,155,255,.25)}
+.steps{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--a);color:#05060a;font-weight:700}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin:18px 0 6px}
+label{display:grid;gap:4px;font-size:14px;color:var(--quiet)}
+input[type=number],input[type=text],select{height:44px;font:600 16px Inter,sans-serif;color:var(--ink);background:#05060a;border:1px solid var(--line);border-radius:10px;padding:0 10px;width:5.2em}
+input[type=text]{width:9em}select{width:auto}
+input[type=range]{width:min(300px,72vw);height:44px;accent-color:var(--a)}
+button{height:44px;padding:0 18px;font:700 15px Inter,sans-serif;color:#05060a;background:var(--a);border:0;border-radius:10px;cursor:pointer}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.chk{display:flex;gap:8px;align-items:center;height:44px;color:var(--ink)}
+.chk input{width:20px;height:20px;accent-color:var(--a)}
+.dice{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.die{width:38px;height:38px;display:grid;place-items:center;border-radius:9px;background:#fbf6ec;color:#1b1718;font:700 17px Inter,sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.dA .die{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 0 0 2px var(--a)}
+.dB .die{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 0 0 2px var(--b)}
+.hist{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:6px}
+.hist div{flex:1;background:linear-gradient(var(--hi),#c98a1a);border-radius:4px 4px 0 0;position:relative}
+.hist span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:12px;color:var(--quiet)}
+.big{font:700 clamp(34px,4.5vw,52px)/1 Spectral,serif}
+.stats{display:flex;gap:30px;flex-wrap:wrap;margin:14px 0}
+.stats div{display:grid}.stats span{font-size:14px;color:var(--quiet)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.cmp div{padding:14px 18px 14px 0;border-bottom:1px solid var(--line)}
+.cmp div:nth-child(odd){color:var(--quiet)}
+.cmp .h{color:var(--ink)!important;font-weight:600}
+.formula{font:500 clamp(18px,2.3vw,24px)/1.4 Spectral,serif;font-style:italic;padding:14px 18px;border-left:3px solid var(--hi);background:var(--card);border-radius:0 12px 12px 0;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--quiet)}
+html{scroll-padding-top:60px}
+[hidden]{display:none!important}
+.exp{margin-top:26px}
+.exp>h3{font:700 clamp(24px,3vw,32px)/1.1 Spectral,serif;margin-bottom:16px}
+.exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;counter-reset:e}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;counter-increment:e}
+.st h4{margin:0 0 6px;font:600 17px/1.3 Inter,sans-serif;color:var(--hi)}
+.st h4::before{content:counter(e) ". ";color:var(--a)}
+.st p{margin:.4em 0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.chips span{min-width:34px;text-align:center;padding:3px 7px;border-radius:8px;font:600 14px Inter,sans-serif;background:#1b2034;color:var(--ink)}
+.chips .y{background:var(--a);color:#05060a}.chips .r{background:var(--b);color:#05060a}.chips .k{background:var(--hi);color:#05060a}
+.zw{position:relative}
+.zb{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+.zb button{width:44px;height:44px;padding:0;font-size:20px;background:rgba(18,21,34,.9);color:var(--ink);border:1px solid var(--line)}
+.zh{font-size:13px;color:var(--quiet);margin-top:8px}
+.tour{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cap{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--hi);border-radius:0 14px 14px 0;padding:16px 18px;font-size:17px;min-height:120px}
+.cap b{color:var(--hi)}
+.why{margin-top:18px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#141a2e,#121522);border:1px solid var(--line)}
+.why h3{margin-bottom:6px;color:var(--hi)}
+</style>
+</head>
+<body>
+<header class="hero">
+<canvas id="heroC" aria-label="44 ve 113 liralık paralarla ödenemeyen tutarların kutupsal spirali"></canvas>
+<div class="txt">
+<h1>Zarların gizli düzeni</h1>
+<p class="lead">Madeni paralarla ödenemeyen tutarları bir spirale çizince uzaktan kollar ve ışınlar belirir. Bu galaksinin her kolunu projedeki matematik tam olarak açıklıyor.</p>
+<span class="pill">44 ve 113 liralık paralarla ödenemeyen 2.408 tutar · her tutar n, merkezden n uzakta ve n radyan açıda</span>
+</div>
+</header>
+<nav class="nav"><a href="#fikir">Temel fikir</a><a href="#galaksi">1 · Kutupsal galaksi</a><a href="#sifirlar">2 · Sıfırlar çemberi</a><a href="#dalgalar">3 · Dalgalardan merdiven</a><a href="#doku">4 · Ödeme dokusu</a><a href="#isinlar">5 · Işın demeti</a><a href="#spiral">6 · Para spirali</a><a href="#yorum">Sonuç</a></nav>
+
+<section class="band" id="fikir"><div class="wrap">
+<div class="head"><div><div class="kicker">Temel fikir</div><h2>Bir zar, bir polinomdur</h2></div>
+<p class="q">Bütün sayfa tek bir numaraya dayanıyor. Önce onu üç adımda görelim; sonraki dört pencere bu numaranın farklı yüzlerini gösteriyor.</p></div>
+<div class="stage" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="idea"><h3>1. Zarı polinomla yaz</h3><p>Yüzlerinde 1, 2, 3 yazan bir zar <span class="m">x + x² + x³</span> olarak yazılır. Üs, yüzdeki sayıdır.</p></div>
+<div class="idea"><h3>2. İki zar atmak çarpmaktır</h3><p>İki zarın polinomları çarpılınca, <span class="m">xⁿ</span>'nin katsayısı toplamın <i>n</i> gelme sayısını verir. Aynı çarpım, aynı olasılıklar demektir.</p></div>
+<div class="idea"><h3>3. Çarpım sıfırlarına ayrılır</h3><p>Bir sayının asal çarpanlarına ayrılması gibi, polinom da sıfırlarına ayrılır. Zarlarda bu sıfırların hepsi çemberin üzerindedir.</p></div>
+</div>
+<div style="margin-top:34px" class="cmp">
+<div class="h">Asal sayılar dünyasında</div><div class="h">Bizim zar ve para dünyamızda</div>
+<div>Zeta fonksiyonu ζ(<i>s</i>)</div><div>Zar polinomu, ödeme fonksiyonu</div>
+<div>Sayıyı asallarına ayırmak</div><div>Polinomu siklotomik çarpanlarına (sıfırlarına) ayırmak</div>
+<div>"Bütün sıfırlar tek bir doğruda mı?" (Riemann Hipotezi, hâlâ açık)</div><div>Bütün sıfırlar tek bir çemberde (kanıtlı, Pencere 2)</div>
+<div>Asalları sıfırlardan gelen dalgalarla saymak</div><div>Ödeme yollarını sıfırlardan gelen dalgalarla saymak (Pencere 3)</div>
+<div>Ulam spiralindeki desenler</div><div>Ödenebilir tutarların ızgarası (Pencere 4)</div>
+<div>Asalların dağılımındaki düzen</div><div>B zarının bozulduğu asalların ışınları (Pencere 5)</div>
+</div>
+</div></section>
+
+<section class="band alt" id="galaksi"><div class="wrap">
+<div class="head"><div><div class="kicker">Pencere 1</div><h2>Ödenemeyen tutarlar bir galaksi çiziyor</h2></div>
+<div class="idea"><b>Kural:</b> Paralarla <b>ödenemeyen</b> her tutar <i>n</i> için, merkezden <i>n</i> birim uzakta ve <i>n</i> radyan açıda bir nokta koyuyoruz. Yakından dağınık görünen noktalar, uzaklaştıkça kollara ve ışınlara dizilir.</div></div>
+<div class="stage">
+<canvas id="pC" aria-label="Kutupsal spiral: yakınlaştırılabilir"></canvas>
+<div>
+<div class="ctl" style="margin-top:0">
+<label><span>Çizilen sayılar</span><select id="pset">
+<option value="c44_113">44 ve 113 lira ile ödenemeyenler</option>
+<option value="c44_103">44 ve 103 lira ile ödenemeyenler</option>
+<option value="c710_113">710 ve 113 lira ile ödenemeyenler</option>
+<option value="own">Kendi paralarım</option>
+</select></label>
+<label id="pownL" hidden><span>Paralar</span><input type="text" id="pown" value="44, 97"></label>
+<label><span>Renk</span><select id="pcol"><option value="1">kollara göre</option><option value="0">tek renk</option></select></label>
+</div>
+<div class="note">Anlatımlı tur: adımlara sırayla bas.</div>
+<div class="tour"><button id="t1">1 · Yakından</button><button class="g" id="t2">2 · Biraz uzaktan</button><button class="g" id="t3">3 · Çok uzaktan</button></div>
+<div class="cap" id="pcap"></div>
+</div>
+</div>
+<div id="pwhy" hidden></div>
+<div class="exp"><h3>Bu resim adım adım nasıl okunur? (Örnek: 44 ve 113 lira)</h3><div class="exg">
+<div class="st"><h4>Ödenemeyen tutar nedir?</h4><p>Elimizde yalnızca 44 ve 113 liralık paralar olsun. 1'den 43'e kadar hiçbir tutar ödenemez. 44 ödenir, 88 ödenir, 113 ödenir, 157 = 44 + 113 ödenir. 45 ise ödenemez. Resimdeki her nokta böyle <b>ödenemeyen</b> bir tutardır.</p><div class="chips"><span>1</span><span>2</span><span>…</span><span>43</span><span class="y">44</span><span>45</span><span>…</span><span class="y">88</span><span>…</span><span class="y">113</span></div><p class="note">Mavi kutular ödenebilen tutarlar; bunlar çizilmez.</p></div>
+<div class="st"><h4>Nokta nereye konur?</h4><p>Tutar <i>n</i> ise nokta merkezden <i>n</i> birim uzağa ve <i>n</i> radyan açıya konur. 1 radyan yaklaşık 57°'dir. Yani 1 lira 57°'de, 2 lira 115°'de, 3 lira 172°'de durur. Her yeni tutar biraz daha uzağa ve biraz daha dönmüş bir yere düşer; noktalar merkezden dışarı doğru sarılan bir yay çizer.</p></div>
+<div class="st"><h4>Kollar neden oluşur?</h4><p>44 radyan, 7 tam turdan yalnızca 1° fazladır (7 × 360° = 2520°, 44 radyan ≈ 2521°). Bu yüzden 1, 45, 89, 133, … tutarları neredeyse aynı yöne bakar: 1 lira 57°'de, 45 lira 58°'de, 89 lira 59°'dedir. Aralarında 44 fark olan tutarlar böylece tek bir kol üzerinde dizilir. 44'e bölümünden kalan 0'dan 43'e kadar olduğu için en fazla 44 kol olur.</p></div>
+<div class="st"><h4>Kollar neden kıvrık?</h4><p>Her 44 adımda yön 1° kayar. Kol dışarı doğru uzadıkça bu küçük kaymalar birikir ve kol hafifçe kıvrılır. 710 ve 113 seçilirse 710 radyan, 113 turdan yalnızca 0,0035° farklıdır; kayma neredeyse sıfır olduğu için kollar dümdüz ışınlara dönüşür.</p></div>
+<div class="st"><h4>Kolların boyları neden farklı?</h4><p>Bir kolda bir tutar ödenebiliyorsa, üstüne 44 lira ekleyerek o koldaki bütün sonraki tutarlar da ödenir. Yani her kol, o koldaki <b>ilk ödenebilir tutarda</b> biter. Bu ilk tutar her zaman 113'ün bir katıdır. Örneğin 25. kolda 25 ve 69 ödenemez, 113 ödenir; kol yalnızca 2 noktadır. 1. kolda ise ilk ödenebilir tutar 37 × 113 = 4.181'dir; bu kolda 1'den 4.137'ye kadar 95 nokta vardır.</p><div class="chips"><span>25</span><span>69</span><span class="y">113</span><span class="y">157</span><span class="y">…</span></div></div>
+<div class="st"><h4>Sarı halkalar ve F</h4><p>Sarı halkalar her kolun son ödenemeyen tutarıdır: 113 × <i>k</i> − 44 biçimindedirler. Bu yüzden uçlar da düzgün bir spiral çizer. En uzaktaki uç, ödenemeyen en büyük tutardır: F = 44 × 113 − 44 − 113 = 4.815. Toplam nokta sayısı (44 − 1)(113 − 1) / 2 = 2.408'dir; sayfa bu sayıyı doğrudan sayarak da buluyor.</p></div>
+<div class="st"><h4>Projeyle bağlantısı</h4><p>Raporun IMO bölümündeki ilk adım, her ödemeyi kalanlara göre tek bir biçime getirir. Bu resimdeki kollar tam olarak bu kalan sınıflarıdır. Teorem 1'deki ölçüt de "<i>r</i> lira bu paralarla ödenebilir mi?" sorusudur; bu galaksi, o sorunun bütün cevaplarını tek bir resimde gösterir.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="sifirlar"><div class="wrap">
+<div class="head"><div><div class="kicker">Pencere 2</div><h2>Aynı noktalar, farklı renkler: Sicherman zarlarının sırrı</h2></div>
+<div class="idea"><b>Basitçe:</b> İki standart zarın çarpım polinomunun 10 sıfırı var. Yeni bir zar çifti yapmak, bu 10 noktayı iki zar arasında paylaştırmaktır. Paylaştırma değişir, noktalar değişmez. Bu yüzden toplam olasılıkları da değişmez.</div></div>
+<div class="stage">
+<canvas id="zC" aria-label="Zar sıfırları: iç halka birinci zar, dış halka ikinci zar"></canvas>
+<div>
+<ol class="steps">
+<li><span>Her nokta bir sıfırdır. Bulunduğu <b>açı</b> asıl bilgidir ve hiç değişmez.</span></li>
+<li><span><b class="A">İç mavi halkadaki</b> noktalar 1. zara, <b class="B">dış turuncu halkadaki</b> noktalar 2. zara aittir.</span></li>
+<li><span>"Sonraki çözüm"e bas: noktalar yalnızca halka değiştirir, aşağıdaki zarlar değişir ama sarı toplam dağılımı aynı kalır.</span></li>
+</ol>
+<div class="ctl">
+<label><span>1. zar yüz sayısı</span><input type="number" id="za" value="6" min="2" max="30"></label>
+<label><span>2. zar yüz sayısı</span><input type="number" id="zb" value="6" min="2" max="30"></label>
+<button id="znext">Sonraki çözüm</button>
+</div>
+<div class="note" id="zinfo"></div>
+<div class="dice dA" id="dA"></div>
+<div class="dice dB" id="dB"></div>
+<div class="note">İki zarın toplam dağılımı (her çözümde aynı):</div>
+<div class="hist" id="zh"></div>
+</div>
+</div>
+<div class="exp"><h3>Bu resim adım adım nasıl okunur? (Örnek: altı yüzlü iki zar)</h3><div class="exg">
+<div class="st"><h4>Zar polinomu</h4><p>Standart zar <span class="m">x + x² + x³ + x⁴ + x⁵ + x⁶</span> olarak yazılır. Sicherman'ın birinci zarı (1, 2, 2, 3, 3, 4) ise <span class="m">x + 2x² + 2x³ + x⁴</span> olur: 2 yazan iki yüz olduğu için x²'nin katsayısı 2'dir.</p></div>
+<div class="st"><h4>Sıfır ne demek?</h4><p>Bir polinomun sıfırı, yerine konduğunda sonucu 0 yapan sayıdır. Örneğin 1 + <i>x</i>, <i>x</i> = −1 için 0 olur. Zar polinomlarının sıfırları "karmaşık sayılardır" ve hepsi yarıçapı 1 olan çemberin üzerindedir. Çemberdeki her açı bir sıfıra karşılık gelir: −1 sıfırı 180°'dedir.</p></div>
+<div class="st"><h4>Yapı taşları</h4><p>Altı yüzlü zarın polinomu dört parçaya ayrılır: <span class="m">x · (1 + x) · (1 + x + x²) · (1 − x + x²)</span>. Bu parçaların sıfırları: 1 + <i>x</i> için 180°; 1 + <i>x</i> + <i>x</i>² için 120° ve 240°; 1 − <i>x</i> + <i>x</i>² için 60° ve 300°. <i>x</i>'in sıfırı merkezdedir ve çizilmez. Bir zarda 5, iki zarda 10 sıfır çemberin üzerindedir.</p></div>
+<div class="st"><h4>Paylaştırma</h4><p>Standart zarlarda her zar her parçadan birer tane alır. Sicherman zarlarında birinci zar 1 − <i>x</i> + <i>x</i>² parçasının ikisini de ikinci zara verir. Resimde bu, 60° ve 300°'deki noktaların iki kopyasının da dış halkaya geçmesi olarak görünür.</p></div>
+<div class="st"><h4>Neden toplam olasılığı değişmez?</h4><p>İki zarın toplam olasılıkları, iki polinomun çarpımıyla belirlenir. Çarpımın sıfırları, iki zarın sıfırlarının toplamıdır. Sıfırlar yalnızca bir halkadan diğerine geçiyor, kaybolmuyor; bu yüzden çarpım aynı kalır. Sağdaki sarı sütunlar bunun kanıtıdır: hangi çözüme geçersen geç, 2'den 12'ye kadar dağılım 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1'dir.</p></div>
+<div class="st"><h4>Hangi paylaştırmalar zar olur?</h4><p>Her paylaştırma zar vermez. Bir zarın polinomunda bir katsayı negatif çıkarsa "−1 tane yüzde 8 yazar" gibi anlamsız bir sonuç olur. Ayrıca zarın yüz sayısı doğru çıkmalıdır. Program bütün paylaştırmaları dener ve bu iki koşulu sağlayanları gösterir. Altı yüzlü zarlar için sadece iki tane vardır: standart zarlar ve Sicherman zarları.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="dalgalar"><div class="wrap">
+<div class="head"><div><div class="kicker">Pencere 3</div><h2>Basamaklı merdiven, düzgün dalgalardan kurulur</h2></div>
+<div class="idea"><b>Basitçe:</b> Elimizde 3 ve 5 liralık paralar var. 15 lirayı iki yolla öderiz (5 tane 3, ya da 3 tane 5). <i>n</i> liranın kaç yolla ödendiği <i>N</i>(<i>n</i>) basamak basamak artar. Riemann asal sayıları nasıl dalgalarla saydıysa, biz de bu basamakları dalgalarla kuruyoruz.</div></div>
+<div class="stage">
+<canvas id="wC" aria-label="Ödeme sayısı merdiveni ve onu kuran dalgalar"></canvas>
+<div>
+<ol class="steps">
+<li><span><b>Gri basamaklar</b> gerçek ödeme sayılarıdır. Kesikli çizgi kaba tahmindir: <span class="m">n</span>/15 civarı.</span></li>
+<li><span>Alttaki her şerit bir <b>dalgadır</b>. Her dalga, çemberdeki bir çift sıfırdan gelir.</span></li>
+<li><span>"Oynat"a bas: dalgalar tahmine tek tek eklenir. Hepsi eklenince <b class="H">sarı eğri</b> her basamağın tam ortasından geçer. Asal sayılarda sonsuz dalga gerekir; burada birkaç dalga yetiyor.</span></li>
+</ol>
+<div class="ctl">
+<label><span>1. para</span><input type="number" id="wp" value="3" min="2" max="30"></label>
+<label><span>2. para</span><input type="number" id="wq" value="5" min="2" max="30"></label>
+<button id="wplay">Oynat</button>
+</div>
+<label><span>Eklenen dalga: <b id="wkv">0</b> / <b id="wmax">3</b></span><input type="range" id="wk" min="0" max="3" value="0"></label>
+<p class="note" id="wmsg"></p>
+<div class="formula">N(n) = n/(pq) + (p+q)/(2pq) + dalgaların toplamı</div>
+</div>
+</div>
+<div class="exp"><h3>Bu resim adım adım nasıl okunur? (Örnek: 3 ve 5 lira)</h3><div class="exg">
+<div class="st"><h4>N(n) nedir?</h4><p><i>N</i>(<i>n</i>), <i>n</i> lirayı 3 ve 5 liralıklarla kaç farklı yolla ödeyebileceğimizdir. Örneğin 15 lira iki yolla ödenir: beş tane 3 ya da üç tane 5. 7 lira hiç ödenemez, yani <i>N</i>(7) = 0.</p><div class="chips"><span>n:</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>…</span><span>15</span></div><div class="chips"><span>N:</span><span class="y">1</span><span>0</span><span>0</span><span class="y">1</span><span>0</span><span class="y">1</span><span class="y">1</span><span class="r">0</span><span class="y">1</span><span>…</span><span class="k">2</span></div></div>
+<div class="st"><h4>Gri merdiven</h4><p>Bu değerleri sırayla çizince basamaklı, düzensiz görünen bir merdiven çıkar. Genel eğilim yukarı doğrudur: her 15 lirada bir yol daha eklenir, çünkü 15 = 5 × 3 = 3 × 5 iki farklı biçimde yazılabilir.</p></div>
+<div class="st"><h4>Kesikli çizgi: kaba tahmin</h4><p>Kesikli çizgi <span class="m">n/15 + 4/15</span> doğrusudur. Merdivenin ortalamasını verir ama hiçbir basamağa tam oturmaz. Örneğin <i>n</i> = 15'te 1,27 verir, doğrusu 2'dir.</p></div>
+<div class="st"><h4>Dalgalar nereden geliyor?</h4><p>3 liralıkları üç dilimli bir saat gibi düşün: kalan her adımda bir dilim döner ve 3 adımda başa gelir. Bu tekrar 1 tane dalga verir (3 adımda bir tekrar eden dalga). 5 liralıklar da 5 adımda başa gelir ve 2 dalga verir. Bu dalgalar, Pencere 2'deki çemberin üzerindeki sıfırlardan (üçte bir ve beşte bir tur noktalarından) gelir.</p></div>
+<div class="st"><h4>Dalgalar eklenince</h4><p>Her dalga tahmini biraz düzeltir. Üç dalganın hepsi eklenince eğri her tam sayıda merdivene tam oturur. Örnek: <i>n</i> = 15'te kaba tahmin 1,27, üç dalganın toplamı 0,73 verir ve sonuç tam olarak 2 olur.</p><div class="chips"><span>1,27</span><span>+</span><span>0,73</span><span>=</span><span class="k">2</span></div></div>
+<div class="st"><h4>Asal sayılarla benzerliği</h4><p>Asal sayıları sayan merdiven de bir düz eğri ve dalgalarla yazılabilir; ama orada sonsuz sayıda dalga gerekir ve dalgaların nereden geldiği Riemann Hipotezi'nin konusudur. Bizim problemimizde dalga sayısı sonludur (3 ve 5 lira için 3 dalga) ve formül tam sonuç verir. Formül n &lt; 200 için doğrudan sayımla karşılaştırıldı, fark 10⁻¹³'ten küçük.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="doku"><div class="wrap">
+<div class="head"><div><div class="kicker">Pencere 4</div><h2>Sayıları sıraya dizince düzen kendini gösterir</h2></div>
+<div class="idea"><b>Basitçe:</b> Ulam, sayıları bir spirale dizip asalları boyayınca çizgiler görmüştü. Biz de tutarları sıraya diziyoruz. <b class="A">Dolu daire</b>: 6, 10 ve 15 liralıkla ödenebilir. <b>Boş daire</b>: ödenemez. 29'dan sonra her tutar ödenebilir.</div></div>
+<div class="stage">
+<canvas id="dC" aria-label="Ödenebilir tutarların ızgarası"></canvas>
+<div>
+<ol class="steps">
+<li><span><b>"Merdiven" görünümü</b> (satırda 6 sayı): her sütun 6'ya bölümden aynı kalanı veren sayılardır. Her sütun bir yerden sonra hep doludur; <b class="B">turuncu çizgi</b> bu sınırı çizer.</span></li>
+<li><span><b>"Ayna" görünümü</b>: 0'dan 29'a kadar sayılar ikiye katlanır. Üst üste gelen her çiftte <b>tam olarak biri</b> doludur. Raporun Şekil 5'i budur.</span></li>
+<li><span><b>"Spiral" görünümü</b>: Ulam'ın dizilimi. Boş daireler merkeze toplanır, dışarısı tamamen dolar.</span></li>
+</ol>
+<div class="ctl">
+<button id="v1">Merdiven</button><button class="g" id="v2">Ayna</button><button class="g" id="v3">Spiral</button>
+</div>
+<div class="ctl"><label><span>Paralar</span><input type="text" id="dc" value="6, 10, 15"></label></div>
+
+<div class="stats"><div><b class="big H" id="dF">29</b><span>ödenemeyen en büyük tutar</span></div><div><b class="big" id="dG">15</b><span>ödenemeyen tutar sayısı</span></div></div>
+</div>
+</div>
+<div class="exp"><h3>Bu resim adım adım nasıl okunur? (Örnek: 6, 10 ve 15 lira)</h3><div class="exg">
+<div class="st"><h4>Daireler</h4><p>Her daire bir tutardır. Dolu daire: 6, 10 ve 15 liralıklarla ödenebilir. Boş daire: ödenemez. Örneğin 16 = 6 + 10 ödenir, 17 ödenemez. 29'dan büyük her tutar ödenebilir; ödenemeyen en büyük tutar 29'dur (sarı halka).</p></div>
+<div class="st"><h4>Merdiven görünümü</h4><p>Her satırda 6 sayı var, bu yüzden aynı sütundakiler 6'ya bölümünden aynı kalanı verir. Kalan 1 sütununa bak: 1, 7, 13, 19 ödenemez; 25 = 10 + 15 ödenir. 25 ödenince 31, 37, 43, … da ödenir, çünkü üstüne 6 lira eklemek yeter. Her sütun böyle bir yerden sonra hep doludur; turuncu çizgi bu yerleri birleştirir.</p><div class="chips"><span>1</span><span>7</span><span>13</span><span>19</span><span class="y">25</span><span class="y">31</span><span class="y">37</span></div></div>
+<div class="st"><h4>Ayna görünümü</h4><p>0'dan 29'a kadar sayılar ikiye katlanır: 0'ın altına 29, 1'in altına 28, … gelir. Her dikey çiftte tam olarak biri ödenebilir. Örneğin 1 ödenemez ama 28 = 6 + 6 + 6 + 10 ödenir; 6 ödenir ama 23 ödenemez. Bu yüzden 30 sayının tam yarısı, yani 15'i ödenemez.</p><div class="chips"><span>1</span><span class="y">28</span><span>·</span><span class="y">6</span><span>23</span><span>·</span><span class="y">0</span><span>29</span></div></div>
+<div class="st"><h4>Aynanın nedeni</h4><p>Raporun IMO bölümünde, ödenebilir tutarları gösteren polinomun "ters çevrilince kendisine eşit" olduğu gösteriliyor. Bu eşitlik doğrudan şunu söyler: <i>n</i> ile 29 − <i>n</i>'den tam olarak biri ödenebilir. Ayna görünümü bu teoremin resmidir. Paralar kutusuna 5, 6, 7 yazarsan bazı sütunlarda iki daire de boş kalır ve sütun turuncu olur: ayna bozulmuştur. 3, 5, 7'de yalnızca orta sütun bozuktur (tek kusur).</p></div>
+<div class="st"><h4>Spiral görünümü</h4><p>Sayılar 0'dan başlayıp merkezden dışarı doğru kare bir spiral boyunca dizilir. Boş daireler hep merkeze yakındır, çünkü ödenemeyen tutarlar küçük sayılardır. Dışarıya doğru her şey dolar.</p></div>
+<div class="st"><h4>Kendi paranı dene</h4><p>Paralar kutusuna başka değerler yaz (örneğin 4, 9). Merdiven, ayna ve spiral yeniden çizilir. Paraların ortak böleni 1 değilse ödenemeyen tutarlar sonsuz olur ve sayfa bunu söyler.</p></div>
+</div></div></div></section>
+
+<section class="band alt" id="isinlar"><div class="wrap">
+<div class="head"><div><div class="kicker">Pencere 5</div><h2>Bozulan zarlar, ışınlar boyunca dizilir</h2></div>
+<div class="idea"><b>Basitçe:</b> Projenin Teorem 1'i şunu söyler: (<i>p</i>, <i>q</i>, <i>r</i>) üçlüsünde B zarı, ancak <i>r</i> lira <i>p</i> ve <i>q</i> liralık paralarla <b>ödenemiyorsa</b> yapılamaz. Örneğin 3 ve 5 liralıkla 7 lira ödenemez, bu yüzden (3, 5, 7) bozuk bir üçlüdür.</div></div>
+<div class="stage">
+<canvas id="iC" aria-label="Ödenemeyen tutarların q'ya göre ışın deseni"></canvas>
+<div>
+<ol class="steps">
+<li><span>Yatay eksen ikinci para <i>q</i>. Bir sütundaki noktalar, <i>p</i> ve <i>q</i> ile <b>ödenemeyen</b> tutarlardır.</span></li>
+<li><span><b class="B">Turuncu noktalar asaldır</b>: her biri B zarının yapılamadığı bir üçlüdür. Mavi olanlar asal olmayan ödenemeyen tutarlardır.</span></li>
+<li><span>Noktalar dağınık değil. <b class="H">Sarı ışınlar</b> (<i>r</i> = <i>q</i>, 2<i>q</i>, 3<i>q</i>, …) üçgeni <i>p</i> − 1 dilime böler; her dilimde noktalar <i>p</i>'şer <i>p</i>'şer, düzgün aralıklarla dizilir. Asallar düzensizdir, ama bozuk üçlüler yalnızca bu düzgün ızgaranın üzerine düşebilir.</span></li>
+</ol>
+<div class="ctl">
+<label><span><i>p</i></span><select id="ip"><option>2</option><option>3</option><option selected>5</option><option>7</option></select></label>
+<label><span><i>q</i> en çok</span><input type="number" id="iq" value="40" min="10" max="300"></label>
+<label class="chk"><input type="checkbox" id="ig" checked><span>ışınları göster</span></label>
+</div>
+<div class="stats"><div><b class="big B" id="iN">0</b><span>bozuk üçlü (asal <i>q</i> için)</span></div></div>
+<p class="note">Bir noktanın üzerine gelince hangi üçlü olduğu yazılır.</p>
+
+</div>
+</div>
+<div class="exp"><h3>Bu resim adım adım nasıl okunur? (Örnek: p = 5)</h3><div class="exg">
+<div class="st"><h4>Teorem 1 ne diyor?</h4><p>Projede <i>p</i>, <i>q</i>, <i>r</i> farklı asal sayılardır. Ön baskı, belli bir B zarının hiç yapılamadığını iddia ediyordu. Teorem 1 doğru koşulu verir: B zarı ancak <i>r</i> lira, <i>p</i> ve <i>q</i> liralık paralarla <b>ödenemiyorsa</b> yapılamaz.</p></div>
+<div class="st"><h4>Bir sütunu oku: q = 7</h4><p>5 ve 7 liralıklarla ödenemeyen tutarlar şunlardır. Bunların asal olanları (turuncu) 2, 3, 11, 13 ve 23'tür. Yani (5, 7, 2), (5, 7, 3), (5, 7, 11), (5, 7, 13) ve (5, 7, 23) üçlülerinde B zarı yapılamaz. Bu liste raporun Tablo 3'ündeki satırla aynıdır.</p><div class="chips"><span>1</span><span class="r">2</span><span class="r">3</span><span>4</span><span>6</span><span>8</span><span>9</span><span class="r">11</span><span class="r">13</span><span>16</span><span>18</span><span class="r">23</span></div></div>
+<div class="st"><h4>Eksenler</h4><p>Yatay eksende <i>q</i> değerleri, dikey eksende ödenemeyen tutarlar var. Her dikey sütun, bir <i>q</i> için yukarıdaki listenin aynısıdır. <i>q</i> büyüdükçe ödenemeyen tutarlar çoğalır ve yükselir; en üstteki nokta F = 5<i>q</i> − 5 − <i>q</i>'dur.</p></div>
+<div class="st"><h4>Neden düzgün bir ızgara?</h4><p>5 ve <i>q</i> ile ödenemeyen her tutar 5<i>q</i> − 5<i>i</i> − <i>jq</i> biçimindedir (<i>i</i>, <i>j</i> en az 1). Örneğin 23 = 35 − 5 − 7 ve 13 = 35 − 15 − 7. <i>j</i> sabitken tutarlar 5'er 5'er azalır ve iki sarı ışın arasındaki dilime düşer. Bu yüzden noktalar 4 dilime ayrılmış düzgün sıralar oluşturur.</p></div>
+<div class="st"><h4>Sarı ışınlar</h4><p>Sarı ışınlar <i>r</i> = <i>q</i>, 2<i>q</i>, 3<i>q</i>, 4<i>q</i> doğrularıdır. Bir dilimde kalan bütün noktalar aynı <i>j</i> değerine sahiptir. <i>p</i> = 3 seçilirse 2 dilim, <i>p</i> = 7 seçilirse 6 dilim görürsün.</p></div>
+<div class="st"><h4>Bozuk üçlüler</h4><p>Turuncu noktalar bu ızgaranın asal sayıya denk gelen yerleridir. Asallar düzensiz olduğu için turuncular da düzensiz serpilmiş gibi durur; ama hiçbir zaman ızgaranın dışına çıkmazlar. Sayaç, seçili aralıktaki bozuk üçlülerin toplamını verir (yalnızca asal <i>q</i> sütunları sayılır).</p></div>
+</div></div></div></section>
+
+<section class="band" id="spiral"><div class="wrap">
+<div class="head"><div><div class="kicker">Pencere 6</div><h2>Ayna tamsa, dönen kolların çizdiği eğri merkezden geçer</h2></div>
+<div class="idea"><b>Basitçe:</b> Bir para kümesinde "ödenebilir" bölgenin başladığı ve bittiği her tutara bir dönen kol bağlanır. Kolların ucu uca eklenmesiyle bir eğri çizilir. Üç paralı kümelerde ayna kuralı tam işliyorsa (6, 10, 15 gibi) eğrinin <b>bütün</b> sıfırları birim çemberdedir; eğri merkezden düzenli aralıklarla geçer. Ayna bozulunca bu düzen kaybolur.</div></div>
+<div class="stage">
+<div><canvas id="sC" aria-label="Para spirali: dönen kollarla çizilen eğri"></canvas></div>
+<div>
+<ol class="steps">
+<li><span>Her <b class="B">+1 kol</b>, ödenemeyen bir tutardan sonra ödenebilir tutarın başladığı yerdir; her <b>−1 kol</b> ödenebilir bölgenin bittiği yerdir.</span></li>
+<li><span><i>n</i>. kol, açı bir tur dönerken <i>n</i> tur döner. Kolların ucu uca eklenince parlak eğri çizilir.</span></li>
+<li><span>Eğri merkeze her değdiğinde polinomun bir sıfırı bulunmuştur. Sağ alttaki küçük çember bu sıfırların yerini gösterir.</span></li>
+</ol>
+<div class="ctl">
+<label><span>Paralar</span><select id="sp">
+<option value="6,10,15" selected>6, 10, 15 (ayna tam)</option>
+<option value="3,5">3, 5 (ayna tam)</option>
+<option value="4,5,6">4, 5, 6 (ayna tam)</option>
+<option value="6,9,10">6, 9, 10 (ayna tam)</option>
+<option value="6,14,21">6, 14, 21 (ayna tam)</option>
+<option value="15,21,35">15, 21, 35 (ayna tam)</option>
+<option value="5,6,7,8">5, 6, 7, 8 (dört para)</option>
+<option value="3,5,7">3, 5, 7 (tek kusur)</option>
+<option value="5,6,7">5, 6, 7 (ayna bozuk)</option>
+<option value="3,8,10">3, 8, 10 (ayna bozuk)</option>
+<option value="own">Kendi paraların…</option>
+</select></label>
+<label id="spoL" hidden><span>Değerler</span><input type="text" id="spo" value="4, 9"></label>
+</div>
+<div class="ctl"><button id="spPlay">Yeniden çiz</button><label class="chk"><input type="checkbox" id="spArm" checked><span>kolları göster</span></label></div>
+<div class="stats">
+<div><b class="big H" id="spF">29</b><span>ödenemeyen en büyük tutar F</span></div>
+<div><b class="big" id="spZ">0</b><span>merkezden geçiş</span></div>
+<div><b class="big B" id="spM">tam</b><span>ayna</span></div>
+</div>
+<div class="cap" id="spCap"></div>
+</div>
+</div>
+<p class="note" style="margin-top:14px">Ayna tablosunu görmek için <a href="#doku">Pencere 4</a>'teki "Ayna" görünümüne bak: bozuk sütunlar orada turuncu işaretlenir.</p>
+<div class="exp"><h3>Bu resim adım adım nasıl okunur? (Örnek: 3 ve 5 lira)</h3><div class="exg">
+<div class="st"><h4>Ödenebilir bölgeler</h4><p>3 ve 5 liralıkla 0, 3, 5, 6 ve 8'den itibaren her tutar ödenebilir; 1, 2, 4 ve 7 ödenemez. Ödenebilir bölge 0'da başlar, 1'de biter, 3'te yeniden başlar, 4'te biter, 5'te başlar, 7'de biter ve 8'de başlayıp bir daha bitmez.</p><div class="chips"><span class="y">0</span><span>1</span><span>2</span><span class="y">3</span><span>4</span><span class="y">5</span><span class="y">6</span><span>7</span><span class="y">8</span></div></div>
+<div class="st"><h4>Kollar</h4><p>Başlangıç yerlerine +1, bitiş yerlerine −1 yazarız: 0'da +1, 1'de −1, 3'te +1, 4'te −1, 5'te +1, 7'de −1, 8'de +1. Bu yedi sayı yedi koldur. Polinom dilinde Q(<i>x</i>) = 1 − <i>x</i> + <i>x</i>³ − <i>x</i>⁴ + <i>x</i>⁵ − <i>x</i>⁷ + <i>x</i>⁸ olur.</p></div>
+<div class="st"><h4>Kollar nasıl döner?</h4><p>Açı θ, 0'dan bir tam tura kadar artar. 0. kol hiç dönmez, 1. kol 1 tur, 3. kol 3 tur, 8. kol 8 tur döner. Uç uca eklenen yedi kolun ucu, θ bir tur dönünce kapalı bir eğri çizer. Bu eğri Q'nun birim çember üzerindeki değerleridir.</p></div>
+<div class="st"><h4>Merkezden geçiş = sıfır</h4><p>Eğri merkeze değdiğinde kolların toplamı sıfırdır, yani Q'nun bir sıfırı bulunmuştur. 3 ve 5 lirada bu tam 8 kez olur: θ = 1/15, 2/15, 4/15, 7/15, 8/15, 11/15, 13/15, 14/15 tur. Bunlar 15'in on beşte birlik dilimleridir; çünkü Q tam olarak Φ<sub>15</sub>'tir, zar polinomlarında kullandığımız yapı taşlarından biri.</p></div>
+<div class="st"><h4>Ayna ile bağlantı</h4><p>Raporun IMO bölümündeki ayna kuralı (<i>n</i> ile F − <i>n</i>'den tam biri ödenebilir) Q'nun katsayılarının baştan ve sondan aynı okunmasıyla aynı şeydir. Pencere 4'teki ayna görünümünde bozuk sütun yoksa katsayılar simetriktir ve üç parada Q tamamen Φ yapı taşlarından oluşur. Örneğin 6, 10, 15 için Q = Φ<sub>6</sub> · Φ<sub>10</sub> · Φ<sub>15</sub> · Φ<sub>30</sub>²; bu 30 sıfırın hepsi çemberdedir, 22'si farklı yerdedir. Pencere 2'de zarların sıfırlarını aynı çember üzerinde görmüştük; burada aynı yapı taşları bu kez paralardan çıkıyor.</p></div>
+<div class="st"><h4>Ne doğru, ne değil?</h4><p>Üç paralı 840 kümede hesapladık. Ayna tam olan 529 kümenin hepsinde sıfırların tamamı çemberde. Ayna bozuk 311 kümenin 212'sinde eğri merkeze hiç değmez, ama 99'unda birkaç kez değer: 3, 8, 10'da 8 sıfırdan yalnızca 2'si çemberdedir. Doğru ölçüt bu yüzden "merkeze değmek" değil, "<b>bütün</b> sıfırların çemberde olması"dır. Bir yönü (tüm sıfırlar çemberdeyse ayna tamdır) Ciolan, García-Sánchez ve Moree'nin 2016 makalesinde kanıtlıdır; üç para için öbür yön de bilinen sonuçlardan çıkar. Dört parada öbür yön bozulabilir: 5, 6, 7, 8'de ayna tam ama 10 sıfırdan 6'sı çemberdedir.</p></div>
+</div></div></div></section>
+
+<section class="band alt" id="yorum"><div class="wrap">
+<div class="head"><div><div class="kicker">Sonuç</div><h2>Asal sayılardaki sorular, burada cevaplı</h2></div><div></div></div>
+<div class="stage" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div><p>Asal sayıların düzenini anlatırken kullanılan üç fikir bu projede de var: sıfırlar, dalgalar ve desenler. Fark şu ki bizim fonksiyonlarımız sonlu polinomlardır ve sıfırları birim kökleridir. Bu yüzden "bütün sıfırlar aynı eğride mi?" sorusunun cevabı burada kesin olarak evettir ve dalgalarla sayma sonlu adımda tam sonuç verir.</p></div>
+<div><p>Bu sayfa Riemann Hipotezi hakkında bir şey kanıtlamaz; gösterdiği şey bir yapı benzerliğidir. Sayfadaki her resim anında hesaplanır: zarlar siklotomik aramayla, dalgalar açık formülle, ızgara doğrudan sayımla, ışınlar Teorem 1'in ölçütüyle.</p></div>
+</div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const A='#4b9bff',B='#ff7a59',HI='#ffd166',INK='#f1f3f8',Q='#9aa1b5';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mul=(a,b)=>{const r=new Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)if(a[i])for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j];return r};
+const divp=(a,b)=>{a=a.slice();const q=new Array(a.length-b.length+1).fill(0);for(let i=q.length-1;i>=0;i--){const c=a[i+b.length-1]/b[b.length-1];q[i]=c;for(let j=0;j<b.length;j++)a[i+j]-=c*b[j]}return q};
+const CY={};
+const cyc=n=>{if(CY[n])return CY[n];let p=new Array(n+1).fill(0);p[0]=-1;p[n]=1;for(let d=1;d<n;d++)if(n%d===0)p=divp(p,cyc(d));return CY[n]=p.map(Math.round)};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const isP=n=>{if(n<2)return false;for(let k=2;k*k<=n;k++)if(n%k===0)return false;return true};
+function fit(cv,ar){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),w=Math.max(280,r.width),h=ar?Math.round(w*ar):Math.max(300,r.height);if(ar)cv.style.height=h+'px';if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=w*dpr;cv.height=h*dpr}const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);if(cv._v){g.clearRect(0,0,w,h);const v=cv._v;g.setTransform(dpr*v.s,0,0,dpr*v.s,dpr*v.x,dpr*v.y)}return [g,w,h]}
+function zoomable(cv,redraw){const v=cv._v={s:1,x:0,y:0};const wr=document.createElement('div');wr.className='zw';cv.parentNode.insertBefore(wr,cv);wr.appendChild(cv);
+  const bar=document.createElement('div');bar.className='zb';bar.innerHTML='<button aria-label="Yakınlaştır">+</button><button aria-label="Uzaklaştır">−</button><button aria-label="Sıfırla">⟲</button>';wr.appendChild(bar);
+  const hint=document.createElement('div');hint.className='zh';hint.textContent='Tekerlekle ya da + / − ile yakınlaştır, sürükleyerek kaydır, çift tıklayınca sıfırla.';wr.appendChild(hint);
+  const clamp=()=>{const r=cv.getBoundingClientRect();if(v.s<=1){v.s=1;v.x=0;v.y=0;return}v.x=Math.min(0,Math.max(r.width*(1-v.s),v.x));v.y=Math.min(0,Math.max(r.height*(1-v.s),v.y))};
+  const zoomAt=(px,py,f)=>{const ns=Math.min(40,Math.max(1,v.s*f));v.x=px-(px-v.x)*ns/v.s;v.y=py-(py-v.y)*ns/v.s;v.s=ns;clamp();redraw()};
+  const [bi,bo,br]=bar.children;const mid=()=>{const r=cv.getBoundingClientRect();return [r.width/2,r.height/2]};
+  bi.onclick=()=>zoomAt(...mid(),1.5);bo.onclick=()=>zoomAt(...mid(),1/1.5);br.onclick=()=>{v.s=1;clamp();redraw()};
+  cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.25:0.8)},{passive:false});
+  cv.addEventListener('dblclick',()=>{v.s=1;clamp();redraw()});
+  cv.style.touchAction='pan-y';let drag=null;
+  cv.addEventListener('pointerdown',e=>{if(v.s>1){drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;v.x+=e.clientX-drag[0];v.y+=e.clientY-drag[1];drag=[e.clientX,e.clientY];clamp();redraw()});
+  const up=()=>{drag=null;cv.style.cursor=''};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);}
+const local=(cv,e)=>{const r=cv.getBoundingClientRect(),v=cv._v||{s:1,x:0,y:0};return [(e.clientX-r.left-v.x)/v.s,(e.clientY-r.top-v.y)/v.s]};
+const dot=(g,x,y,r,c,glow)=>{g.save();if(glow){g.shadowColor=c;g.shadowBlur=glow}g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();g.restore()};
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const label=(g,x,y,txt,c,align='left',size=14)=>{g.font=`600 ${size}px Inter,sans-serif`;g.textAlign=align;g.lineWidth=4;g.strokeStyle='#05060a';g.strokeText(txt,x,y);g.fillStyle=c;g.fillText(txt,x,y)};
+const faces=P=>{const f=[];P.forEach((c,i)=>{for(let t=0;t<c;t++)f.push(i)});return f};
+function solve(a,b){
+  const ds=[];for(let d=2;d<=Math.max(a,b);d++){const m=(a%d===0)+(b%d===0);if(m)ds.push([d,m])}
+  let tot=1;for(const [,m] of ds)tot*=m+1;if(tot>200000)return null;
+  const sols=[],k=new Array(ds.length).fill(0);
+  const rec=i=>{if(i===ds.length){let P=[0,1],R=[0,1],va=1;ds.forEach(([d,m],j)=>{const c=cyc(d);for(let t=0;t<k[j];t++){P=mul(P,c);va*=c.reduce((s,x)=>s+x,0)}for(let t=k[j];t<m;t++)R=mul(R,c)});if(va===a&&P.every(x=>x>=0)&&R.every(x=>x>=0))sols.push({k:k.slice(),P,R});return}for(let t=0;t<=ds[i][1];t++){k[i]=t;rec(i+1)}};
+  rec(0);
+  if(a===b){const seen=new Set();for(let i=sols.length-1;i>=0;i--){const key=[faces(sols[i].P).join(),faces(sols[i].R).join()].sort().join('|');if(seen.has(key))sols.splice(i,1);else seen.add(key)}}
+  const std=s=>faces(s.P).join()===Array.from({length:a},(_,i)=>i+1).join();
+  sols.sort((x,y)=>std(y)-std(x));return {ds,sols};
+}
+// sıfırları çiz: from→to geçişi, t∈[0,1]
+function drawRoots(g,cx,cy,R,ds,kf,kt,t,opt={}){
+  const rin=R*0.78,rout=R*1.0,gap=R*0.065;
+  // halkalar
+  g.lineWidth=1;g.strokeStyle='rgba(75,155,255,.35)';g.beginPath();g.arc(cx,cy,rin,0,7);g.stroke();
+  g.strokeStyle='rgba(255,122,89,.35)';g.beginPath();g.arc(cx,cy,rout,0,7);g.stroke();
+  const pts=[];
+  ds.forEach(([d,m],j)=>{const ang=[];for(let e=1;e<=d;e++)if(gcd(e,d)===1)ang.push(2*Math.PI*e/d);
+    for(let c=0;c<m;c++){const of=c<kf[j]?0:1,ot=c<kt[j]?0:1;
+      const idxF=of?c-kf[j]:c,idxT=ot?c-kt[j]:c;
+      const rf=(of?rout:rin)+(of?1:-1)*idxF*gap,rt=(ot?rout:rin)+(ot?1:-1)*idxT*gap,u=ease(t),r=rf+(rt-rf)*u;
+      const col=u<.5?(of?B:A):(ot?B:A);
+      const P=ang.map(th=>[cx+r*Math.cos(th+(opt.rot||0)),cy-r*Math.sin(th+(opt.rot||0))]);
+      pts.push({P,col,d});}});
+  pts.forEach(({P,col})=>{if(P.length<2)return;g.strokeStyle=col;g.globalAlpha=.32;g.lineWidth=1.4;g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(P.length>2)g.closePath();g.stroke();g.globalAlpha=1});
+  const rd=Math.max(4,R*0.034);
+  pts.forEach(({P,col})=>P.forEach(([x,y])=>dot(g,x,y,rd,col,opt.glow??14)));
+  return pts;
+}
+
+// KUTUPSAL VERİ
+const sieve=N=>{const p=new Uint8Array(N+1).fill(1);p[0]=p[1]=0;for(let i=2;i*i<=N;i++)if(p[i])for(let j=i*i;j<=N;j+=i)p[j]=0;const o=[];for(let i=2;i<=N;i++)if(p[i])o.push(i);return o};
+function polarSet(key,own){
+  if(key==='pr'){return {ns:Int32Array.from(sieve(300000)),mod:44,tips:new Set(),F:null,coins:null}}
+  let coins=key==='c44_113'?[44,113]:key==='c44_103'?[44,103]:key==='c710_113'?[710,113]:own.split(/[^0-9]+/).map(Number).filter(x=>x>1).slice(0,4);
+  if(!coins.length)coins=[44,97];
+  if(coins.reduce((a,b)=>gcd(a,b))!==1)return {err:'Paraların ortak böleni 1 olmalı.',ns:new Int32Array(0),mod:2,tips:new Set(),coins};
+  const L=Math.min(2500000,coins[0]*Math.max(...coins.slice(1),coins[0])+1);const ok=new Uint8Array(L);ok[0]=1;
+  for(const c of coins)for(let n=c;n<L;n++)if(ok[n-c])ok[n]=1;
+  const ns=[];for(let n=1;n<L;n++)if(!ok[n])ns.push(n);
+  const a=coins[0],last=new Map();for(const n of ns)last.set(n%a,n);
+  return {ns:Int32Array.from(ns),mod:a,tips:new Set(last.values()),F:ns.length?ns[ns.length-1]:0,coins};
+}
+const PALC={};const pal=m=>PALC[m]||(PALC[m]=Array.from({length:m},(_,i)=>`hsl(${Math.round(i*360/m*7)%360},90%,64%)`));
+function drawPolar(g,w,h,S,k,px,py,rot,col,labels){
+  const cx=w/2+px,cy=h/2+py,P=pal(S.mod),R=Math.hypot(w,h)/k;
+  g.fillStyle='#05060a';g.fillRect(0,0,w,h);
+  // eksen halkaları
+  g.strokeStyle='#161a26';g.lineWidth=1;const step=10**Math.floor(Math.log10(R/3));for(let r=step;r<R;r+=step){if(k*r<6)continue;g.beginPath();g.arc(cx,cy,k*r,0,7);g.stroke()}
+  const rd=Math.max(1.1,Math.min(6,k*0.33));let lab=0;
+  for(let i=0;i<S.ns.length;i++){const n=S.ns[i];if(n>R*1.05)break;const an=n+rot,X=cx+k*n*Math.cos(an),Y=cy-k*n*Math.sin(an);
+    if(X<-8||Y<-8||X>w+8||Y>h+8)continue;g.fillStyle=col?P[n%S.mod]:'#7db7ff';
+    if(rd<2)g.fillRect(X-rd/2,Y-rd/2,rd+.4,rd+.4);else{g.beginPath();g.arc(X,Y,rd,0,7);g.fill()}
+    if(labels&&k>9&&lab<260){lab++;g.font='600 12px Inter,sans-serif';g.textAlign='left';g.fillStyle='#e9ecf4';g.fillText(n,X+rd+3,Y+4)}}
+  if(S.tips&&S.tips.size){g.strokeStyle=HI;g.lineWidth=1.6;for(const n of S.tips){const an=n+rot,X=cx+k*n*Math.cos(an),Y=cy-k*n*Math.sin(an);if(X<-8||Y<-8||X>w+8||Y>h+8)continue;g.beginPath();g.arc(X,Y,rd+2.5,0,7);g.stroke()}}
+  return {cx,cy};
+}
+// HERO
+{const cv=$('heroC');const S=polarSet('c44_113');let rot=0;
+ const frame=()=>{const [g,w,h]=fit(cv);const k=Math.min(h*0.46,w*(w>900?0.3:0.46))/S.F;const ox=w>900?w*0.2:0,oy=w>900?0:h*0.18;
+   g.save();drawPolar(g,w,h,S,k,ox,oy,rot,true,false);g.restore();
+   const grd=g.createLinearGradient(0,0,w*0.6,0);grd.addColorStop(0,'rgba(7,8,13,.85)');grd.addColorStop(1,'rgba(7,8,13,0)');g.fillStyle=grd;g.fillRect(0,0,w,h);
+   if(!RM){rot+=0.0012;requestAnimationFrame(frame)}};
+ frame();if(RM)new ResizeObserver(()=>frame()).observe(cv);}
+
+// PENCERE 1: kutupsal galaksi
+{const cv=$('pC');let S=polarSet('c44_113'),k=1,px=0,py=0,anim=null,step=3;
+ const size=()=>{const r=cv.getBoundingClientRect();return [Math.max(280,r.width),Math.max(280,r.width)]};
+ const fitK=()=>{const [w]=size();return 0.47*w/(S.key==='pr'?300000:Math.max(1,S.F||1))};
+ const draw=()=>{const [g,w,h]=fit(cv,1);drawPolar(g,w,h,S,k,px,py,0,+$('pcol').value===1,true);
+   label(g,16,28,S.err||(S.coins?`${S.coins.join(' ve ')} lira ile ödenemeyen ${S.ns.length.toLocaleString('tr-TR')} tutar`:`${S.ns.length.toLocaleString('tr-TR')} asal sayı`),INK,'left',15);
+   const vis=Math.round(Math.hypot(w,h)/2/k);label(g,16,h-14,`görünen yarıçap ≈ ${vis.toLocaleString('tr-TR')}`,Q,'left',12);
+   if(S.F&&k*S.F>40){const an=S.F,X=w/2+px+k*S.F*Math.cos(an),Y=h/2+py-k*S.F*Math.sin(an);if(X>0&&X<w&&Y>0&&Y<h)label(g,X+8,Y-8,`F = ${S.F.toLocaleString('tr-TR')} (en uzak uç)`,HI,X>w*0.65?'right':'left',13)}};
+ const go=(k1,ms=1600)=>{const k0=k,px0=px,py0=py,t0=performance.now();cancelAnimationFrame(anim);
+   const f=now=>{const t=RM?1:Math.min(1,(now-t0)/ms),u=ease(t);k=Math.exp(Math.log(k0)+(Math.log(k1)-Math.log(k0))*u);px=px0*(1-u);py=py0*(1-u);draw();if(t<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};
+ const turns=a=>a/(2*Math.PI),near=a=>Math.round(turns(a)),drift=a=>a-near(a)*2*Math.PI;
+ const fmt=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:4});
+ const caps=()=>{if(S.err)return ['','',''];
+   if(S.key==='pr')return [
+    `<b>Yakından:</b> 2, 3, 5, 7, 11, … Her asal <i>p</i>, merkezden <i>p</i> uzakta ve <i>p</i> radyan açıda. Yakından bakınca noktalar dağınık görünüyor.`,
+    `<b>Biraz uzaktan:</b> Noktalar kıvrık kollara diziliyor. 44 radyan neredeyse tam 7 tur (7 · 2π ≈ 43,98). Bu yüzden aralarında 44 fark olan sayılar hemen hemen aynı yöne düşer ve 44 kol oluşur. 44 ile ortak böleni olan kalanlarda (çift sayılar, 11'in katları) asal olmadığından 44 kolun yalnızca 20'si dolu.`,
+    `<b>Çok uzaktan:</b> Kollar düz ışınlara dönüşüyor. 710 radyan neredeyse tam 113 tur (113 · 2π ≈ 709,99993), yani aralarında 710 fark olan sayılar neredeyse aynı doğrultuda. 710 ışından 280'i dolu, gerisi boş. Asallar dolu ışınların üzerinde düzensiz serpiştirilmiş. <b>Projeyle bağlantı:</b> m yüzlü iki zarın standart olmayan bir eşi yoksa m asaldır (asal m için kısa bir ispatı var; 48'e kadar her m için hesapla kontrol ettik). Yani bu resim "başka türlü numaralandırılamayan zarların" haritasıdır.`];
+   const a=S.coins[0],b=S.coins.slice(1).join(' ve '),T=near(a),d=drift(a);
+   return [
+    `<b>Yakından:</b> Her nokta ${S.coins.join(' ve ')} liralık paralarla <b>ödenemeyen</b> bir tutar. 1, 2, 3 … liralar merkezin hemen yanında, dağınık duruyor. Etiketler tutarları gösteriyor.`,
+    `<b>Biraz uzaktan:</b> Noktalar kollara diziliyor. ${a} radyan neredeyse tam ${T} tur eder (${T} · 2π ≈ ${fmt(T*2*Math.PI)}). Bu yüzden aralarında ${a} fark olan tutarlar hemen hemen aynı yöne düşer: <i>n</i>, <i>n</i> + ${a}, <i>n</i> + ${2*a}, … bir kol çizer.`,
+    `<b>Çok uzaktan:</b> Toplam ${a} kol var; her kol, ${a}'e bölümünden aynı kalanı veren tutarlardır. Kolların boyları farklı, çünkü bir kolda ilk ödenebilir tutara (${b}'ün bir katı) ulaşınca, ${a} lira ekleyerek o koldaki bütün sonraki tutarlar da ödenir. <b>Sarı halkalar</b> her kolun son ödenemeyen tutarı; en uzaktaki F = ${S.F.toLocaleString('tr-TR')}. Her turda ${fmt(Math.abs(d))} radyan kaydığı için kollar ${Math.abs(d)<0.001?'neredeyse dümdüz ışınlar gibi':'hafifçe kıvrılarak'} uzanır.`]};
+ const tour=i=>{step=i;['t1','t2','t3'].forEach((id,j)=>$(id).className=j+1===i?'':'g');const [w]=size();
+   const r=S.key==='pr'?[40,3000,300000][i-1]:[30,Math.max(4*S.mod,250),S.F||1][i-1];$('pcap').innerHTML=caps()[i-1];go(0.47*w/r)};
+ const why=()=>{$('pwhy').innerHTML=S.key==='pr'?`<h3>Neden böyle?</h3><p>Desen asalların kendisinden değil, açının seçiminden doğar: bir sayı ile ondan 44 sonraki sayı neredeyse aynı yöne bakar. Asal sayılarda kolların neden bazılarının boş olduğu bellidir, ama dolu kolların üzerinde asalların nerede çıkacağı bilinmez. Bu belirsizlik, Riemann Hipotezi'nin sorduğu sorunun bir parçasıdır.</p>`
+   :`<h3>Neden böyle? Asallarla farkı ne?</h3><p>Asal sayılarda kollar belirir ama bir kolun neresinde nokta olacağı bilinmez. Ödenemeyen tutarlarda ise her kol tam olarak bilinir: ${S.coins[0]}'e bölümünden kalanı aynı olan tutarlar, o koldaki ilk ödenebilir tutara kadar ödenemez, ondan sonra hep ödenir. Raporun IMO bölümündeki "her ödeme tek biçime getirilir" adımı tam olarak bu kalan sınıflarını kullanır. Yani bu galaksi, projedeki yöntemin bir fotoğrafıdır: her kolun uzunluğu bir formülle hesaplanır ve en uzun kolun ucu ödenemeyen en büyük tutar F'dir.</p>`};
+ const load=()=>{const key=$('pset').value;$('pcol').value=key==='pr'?'0':'1';$('pownL').hidden=key!=='own';S=polarSet(key,$('pown').value);S.key=key;k=fitK();px=py=0;why();tour(3)};
+ $('pset').onchange=load;$('pown').onchange=load;$('pcol').onchange=draw;$('t1').onclick=()=>tour(1);$('t2').onclick=()=>tour(2);$('t3').onclick=()=>tour(3);
+ // yakınlaştırma
+ const wr=document.createElement('div');wr.className='zw';cv.parentNode.insertBefore(wr,cv);wr.appendChild(cv);const bar=document.createElement('div');bar.className='zb';bar.innerHTML='<button aria-label="Yakınlaştır">+</button><button aria-label="Uzaklaştır">−</button><button aria-label="Hepsini göster">⟲</button>';wr.appendChild(bar);
+ const hint=document.createElement('div');hint.className='zh';hint.textContent='Tekerlekle ya da + / − ile yakınlaştır, sürükleyerek kaydır. Telefonda iki parmakla.';wr.appendChild(hint);
+ const zAt=(mx,my,f)=>{const [w,h]=size();const cx=w/2+px,cy=h/2+py;const nk=Math.min(200,Math.max(fitK()*0.5,k*f));px=mx-(mx-cx)*nk/k-w/2;py=my-(my-cy)*nk/k-h/2;k=nk;draw()};
+ const [bi,bo,br]=bar.children;bi.onclick=()=>{const [w,h]=size();zAt(w/2,h/2,1.8)};bo.onclick=()=>{const [w,h]=size();zAt(w/2,h/2,1/1.8)};br.onclick=()=>tour(3);
+ cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.3:1/1.3)},{passive:false});
+ cv.style.touchAction='none';const pts=new Map();let pd=0;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);cancelAnimationFrame(anim)});
+ cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const old=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+   if(pts.size===1){px+=e.clientX-old[0];py+=e.clientY-old[1];draw()}else if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd){const r=cv.getBoundingClientRect();zAt((a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,d/pd)}pd=d}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pd=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ load();new ResizeObserver(()=>draw()).observe(cv);}
+
+// PENCERE 1
+{const cv=$('zC');let S=null,idx=0,from=null,t0=0;
+ const html=()=>{const s=S.sols[idx];const fa=faces(s.P),fb=faces(s.R);
+   $('dA').innerHTML=fa.map(x=>`<div class="die">${x}</div>`).join('');$('dB').innerHTML=fb.map(x=>`<div class="die">${x}</div>`).join('');
+   const D=mul(s.P,s.R),mx=Math.max(...D);$('zh').innerHTML=D.map((c,n)=>c?`<div style="height:${c/mx*100}%"><span>${n}</span></div>`:'').join('');
+   $('zinfo').innerHTML=`${idx===0?'<b>Standart zarlar</b>':`<b>Standart dışı çözüm ${idx}</b>`} · toplam ${S.sols.length} çözüm`};
+ const draw=now=>{const [g,w,h]=fit(cv,1);g.clearRect(0,0,w,h);if(!S){label(g,20,34,'Bu yüz sayıları için seçenek çok fazla.',Q);return}
+   const t=from&&!RM?Math.min(1,(now-t0)/900):1;const s=S.sols[idx];
+   const R=Math.min(w,h)*0.36,cx=w/2,cy=h/2+10;
+   drawRoots(g,cx,cy,R,S.ds,from||s.k,s.k,t);
+   label(g,cx,cy-R*0.78+R*0.17,'1. zarın sıfırları',A,'center',13);
+   label(g,cx,cy-R-R*0.15,'2. zarın sıfırları',B,'center',13);
+   label(g,cx+R*1.12,cy+5,'1',Q,'left',13);label(g,cx-R*1.12,cy+5,'−1',Q,'right',13);
+   label(g,18,30,idx===0?'Standart zarlar':`Standart dışı çözüm ${idx}`,INK,'left',18);
+   label(g,18,52,`${S.ds.reduce((s,[d,m])=>s+m*[...Array(d).keys()].filter(e=>gcd(e+1,d)===1).length,0)} sıfır, ${S.sols.length} farklı paylaştırma`,Q,'left',13);
+   if(t<1)requestAnimationFrame(draw)};
+ const load=()=>{const a=Math.min(30,Math.max(2,+$('za').value|0)),b=Math.min(30,Math.max(2,+$('zb').value|0));S=solve(a,b);idx=S&&S.sols.length>1?1:0;from=null;if(S)html();draw(performance.now())};
+ $('za').oninput=$('zb').oninput=load;
+ $('znext').onclick=()=>{if(!S)return;from=S.sols[idx].k;idx=(idx+1)%S.sols.length;t0=performance.now();html();requestAnimationFrame(draw)};
+ zoomable(cv,()=>draw(performance.now()+9e9));load();new ResizeObserver(()=>draw(performance.now()+9e9)).observe(cv);}
+
+// PENCERE 2
+{const cv=$('wC');let p=3,q=5,W=[],anim=null;const PAL=['#4b9bff','#ff7a59','#3dd6a0','#c58cff','#ffd166','#ff5fa2','#5fd4ff','#a6e05a'];
+ const N=n=>{if(n<0)return 0;let c=0;for(let i=0;i*p<=n;i++)if((n-i*p)%q===0)c++;return c};
+ const build=()=>{p=Math.max(2,+$('wp').value|0);q=Math.max(2,+$('wq').value|0);W=[];
+   if(gcd(p,q)!==1){$('wmsg').textContent='İki para aralarında asal olmalı (ortak böleni 1).';draw();return}
+   const add=(m,o)=>{for(let k=1;2*k<=m;k++){const th=2*Math.PI*k/m,re=1-Math.cos(th*o),im=-Math.sin(th*o),d=re*re+im*im;W.push({f:k/m,cr:re/d/m,ci:-im/d/m,th,half:2*k===m,src:m})}};
+   add(p,q);add(q,p);W.sort((a,b)=>a.f-b.f);W.forEach((v,i)=>v.col=PAL[i%PAL.length]);
+   $('wk').max=W.length;$('wmax').textContent=W.length;if(+$('wk').value>W.length)$('wk').value=W.length;$('wmsg').textContent='';draw()};
+ const wave=(v,t)=>{const re=v.cr*Math.cos(v.th*t)+v.ci*Math.sin(v.th*t);return v.half?re:2*re};
+ const val=(t,K)=>{let s=t/(p*q)+(p+q)/(2*p*q);for(let i=0;i<K;i++)s+=wave(W[i],t);return s};
+ function draw(){const [g,w,h]=fit(cv,1.05);g.clearRect(0,0,w,h);const K=+$('wk').value;$('wkv').textContent=K;if(!W.length)return;
+   const T=Math.min(60,Math.max(24,2*p*q)),L=34,top=60,mh=h*0.56,x=t=>L+(w-L-14)*t/T;
+   const ymax=Math.max(...Array.from({length:T+1},(_,n)=>N(n)))+1,y=v=>top+mh-(mh)*(v+0.7)/(ymax+0.7);
+   label(g,18,28,`N(n): ${p} ve ${q} liralıkla n lirayı ödeme yolu sayısı`,INK,'left',16);
+   g.strokeStyle='#1b1f2c';g.lineWidth=1;for(let v=0;v<=ymax;v++){g.beginPath();g.moveTo(L,y(v));g.lineTo(w-14,y(v));g.stroke();label(g,L-8,y(v)+4,String(v),Q,'right',12)}
+   for(let n=0;n<=T;n+=5)label(g,x(n),top+mh+20,String(n),Q,'center',12);
+   // basamaklar
+   g.strokeStyle='#6a7086';g.lineWidth=3;g.beginPath();g.moveTo(x(0),y(N(0)));for(let n=0;n<T;n++){g.lineTo(x(n+.5),y(N(n)));g.lineTo(x(n+.5),y(N(n+1)))}g.lineTo(x(T),y(N(T)));g.stroke();
+   for(let n=0;n<=T;n++)dot(g,x(n),y(N(n)),3,'#6a7086');
+   // kaba tahmin
+   g.setLineDash([6,6]);g.strokeStyle=Q;g.lineWidth=1.2;g.beginPath();g.moveTo(x(0),y(val(0,0)));g.lineTo(x(T),y(val(T,0)));g.stroke();g.setLineDash([]);
+   // toplam eğri
+   const done=K===W.length,col=done?HI:A;g.save();g.shadowColor=col;g.shadowBlur=12;g.strokeStyle=col;g.lineWidth=2.6;g.beginPath();for(let t=0;t<=T;t+=T/(w*1.2)){const Y=y(val(t,K));t?g.lineTo(x(t),Y):g.moveTo(x(t),Y)}g.stroke();g.restore();
+   if(done){for(let n=0;n<=T;n++)dot(g,x(n),y(val(n,K)),3.6,HI,8);label(g,x(T*0.55),y(val(T*0.55,0))-34,'bütün dalgalar eklendi: eğri her basamağa tam oturuyor',HI,'center',13)}
+   else label(g,x(T*0.03),top+12,K?`${K} dalga eklendi, eğri basamaklara yaklaşıyor`:'kaba tahmin: henüz dalga yok',A,'left',13);
+   // dalga şeritleri
+   const s0=top+mh+38,sh=(h-s0-8)/W.length;
+   W.forEach((v,i)=>{const yc=s0+sh*(i+.5),amp=Math.min(sh*0.42,sh*0.42),on=i<K;
+     g.strokeStyle=on?v.col:'#2a2f40';g.lineWidth=on?2:1.2;g.beginPath();
+     const am=Math.max(...Array.from({length:40},(_,j)=>Math.abs(wave(v,j*v.src/40))))||1;
+     for(let t=0;t<=T;t+=T/w){const Y=yc-amp*wave(v,t)/am;t?g.lineTo(x(t),Y):g.moveTo(x(t),Y)}g.stroke();
+     label(g,L-8,yc+4,`${i+1}`,on?v.col:'#4a5068','right',12);
+     if(i===0)label(g,w-16,s0-6,'dalgalar (en yavaştan en hızlıya)',Q,'right',12)})}
+ $('wp').oninput=$('wq').oninput=build;$('wk').oninput=draw;
+ $('wplay').onclick=()=>{if(anim){clearInterval(anim);anim=null;$('wplay').textContent='Oynat';return}$('wk').value=0;draw();$('wplay').textContent='Durdur';
+   anim=setInterval(()=>{const k=+$('wk').value;if(k>=W.length){clearInterval(anim);anim=null;$('wplay').textContent='Oynat';return}$('wk').value=k+1;draw()},RM?60:1100)};
+ zoomable(cv,()=>draw());build();new ResizeObserver(()=>draw()).observe(cv);}
+
+// PENCERE 3
+{const cv=$('dC');let coins=[6,10,15],cnt=[],F=29,G=15,view=1,t0=0;const M=1200;
+ const comp=()=>{coins=$('dc').value.split(/[^0-9]+/).map(Number).filter(x=>x>0).slice(0,6);if(!coins.length)coins=[6,10,15];
+   cnt=new Array(M).fill(0);cnt[0]=1;for(const c of coins)for(let n=c;n<M;n++)cnt[n]+=cnt[n-c];
+   const gg=coins.reduce((a,b)=>gcd(a,b));F=-1;G=0;if(gg===1)for(let n=0;n<M;n++)if(!cnt[n]){F=n;G++}
+   if(F>400)F=-1;$('dF').textContent=F>=0?F:'∞';$('dG').textContent=F>=0?G:'∞'};
+ const cell=(g,x,y,r,n,t)=>{const on=cnt[n]>0;const a=Math.min(1,Math.max(0,t));g.globalAlpha=a;
+   if(on)dot(g,x,y,r,A,r>8?10:4);else{g.beginPath();g.arc(x,y,r*0.86,0,7);g.strokeStyle='#8a90a6';g.lineWidth=Math.max(1,r*0.14);g.stroke()}
+   if(r>9){g.font=`600 ${Math.min(14,r*0.85)}px Inter`;g.textAlign='center';g.fillStyle=on?'#05060a':'#c9cede';g.fillText(n,x,y+r*0.32)}
+   if(n===F){g.beginPath();g.arc(x,y,r*1.25,0,7);g.strokeStyle=HI;g.lineWidth=2.5;g.stroke()}
+   g.globalAlpha=1};
+ const draw=now=>{const [g,w,h]=fit(cv,1);g.clearRect(0,0,w,h);const prog=RM?1e9:(now-t0)/16;
+   if(view===1){const Wd=Math.min(...coins),rows=Math.max(8,Math.ceil((F+1)/Wd)+3),cs=Math.min((w-60)/Wd,(h-130)/rows),ox=(w-Wd*cs)/2,oy=92;
+     label(g,18,30,`Merdiven: her satırda ${Wd} sayı`,INK,'left',17);label(g,18,50,'her sütun aynı kalanı veren sayılar',Q,'left',13);
+     for(let c=0;c<Wd;c++)label(g,ox+c*cs+cs/2,oy-8,`kalan ${c}`,Q,'center',12);
+     for(let n=0;n<Wd*rows;n++)cell(g,ox+(n%Wd)*cs+cs/2,oy+Math.floor(n/Wd)*cs+cs/2,cs*0.4,n,(prog-n)/6);
+     if(F>=0&&prog>Wd*rows){g.save();g.strokeStyle=B;g.lineWidth=3;g.shadowColor=B;g.shadowBlur=10;g.beginPath();
+       for(let c=0;c<Wd;c++){let first=0;for(let r=rows-1;r>=0;r--){if(!cnt[r*Wd+c]){first=r+1;break}}const yy=oy+first*cs,x0=ox+c*cs,x1=x0+cs;c?g.lineTo(x0,yy):g.moveTo(x0,yy);g.lineTo(x1,yy)}g.stroke();g.restore();
+       label(g,w/2,oy+rows*cs+24,'turuncu çizginin altındaki her tutar ödenebilir',B,'center',14)}}
+   else if(view===2){if(F<0){label(g,18,30,'Bu paralarla ödenemeyen tutar sonsuz.',Q);return}const half=Math.ceil((F+1)/2),cs=Math.min((w-60)/half,90),ox=(w-half*cs)/2,y1=h*0.36,y2=h*0.62;
+     label(g,18,30,`Ayna: 0–${F} arası sayılar ikiye katlandı`,INK,'left',17);label(g,18,50,`üstte n, altta ${F} − n`,Q,'left',13);
+     let nbr=0;for(let i=0;i<half;i++){const x=ox+i*cs+cs/2,a=i,b=F-i,tt=(prog-i*3)/8;
+       g.globalAlpha=Math.min(1,Math.max(0,tt));if(!(cnt[a]>0)&&!(cnt[b]>0)){nbr++;g.fillStyle='rgba(255,122,89,.26)';g.fillRect(x-cs/2+2,y1-cs*0.55,cs-4,y2-y1+cs*1.1)}g.strokeStyle='#2c3246';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y1+cs*0.42);g.lineTo(x,y2-cs*0.42);g.stroke();g.globalAlpha=1;
+       cell(g,x,y1,cs*0.38,a,tt);if(b!==a)cell(g,x,y2,cs*0.38,b,tt)}
+     label(g,w/2,y2+cs*0.9,nbr?`turuncu sütunlarda iki daire de boş: ayna ${nbr===1&&F%2===0?'tek yerde (ortada)':nbr+' yerde'} bozuk`:'her dikey çiftte tam olarak bir daire dolu: ayna tam',nbr?B:HI,'center',14)}
+   else{const n0=Math.min(M,Math.max(4*(F+1),625)),side=Math.ceil(Math.sqrt(n0));const pos=[];let x=0,y=0,dx=1,dy=0,seg=1,c=0,tr=0;
+     for(let n=0;n<side*side;n++){pos.push([x,y]);x+=dx;y+=dy;if(++c===seg){c=0;[dx,dy]=[-dy,dx];if(++tr%2===0)seg++}}
+     const xs=pos.map(p=>p[0]),ys=pos.map(p=>p[1]),mnx=Math.min(...xs),mxy=Math.max(...ys),sp=Math.max(Math.max(...xs)-mnx,mxy-Math.min(...ys))+1,cs=(Math.min(w,h)-70)/sp,ox=(w-sp*cs)/2,oy=60;
+     label(g,18,30,'Ulam spirali: 0 merkezde',INK,'left',17);
+     pos.forEach(([a,b],n)=>cell(g,ox+(a-mnx)*cs+cs/2,oy+(mxy-b)*cs+cs/2,cs*0.4,n,(prog*3-n)/10))}
+   if(prog<2000)requestAnimationFrame(draw)};
+ const go=v=>{view=v;['v1','v2','v3'].forEach((id,i)=>$(id).className=i+1===v?'':'g');t0=performance.now();requestAnimationFrame(draw)};
+ $('v1').onclick=()=>go(1);$('v2').onclick=()=>go(2);$('v3').onclick=()=>go(3);
+ $('dc').oninput=()=>{comp();go(view)};
+ zoomable(cv,()=>{t0=-1e9;draw(performance.now())});comp();go(1);new ResizeObserver(()=>{t0=-1e9;draw(performance.now())}).observe(cv);}
+
+// PENCERE 4
+{const cv=$('iC');let pts=[],hov=null;
+ const draw=()=>{const [g,w,h]=fit(cv,1);g.clearRect(0,0,w,h);const p=+$('ip').value,Qm=Math.min(300,Math.max(10,+$('iq').value|0));
+   const L=46,Bm=40,top=60,ymax=p*Qm-p-Qm,x=v=>L+(w-L-16)*v/Qm,y=v=>h-Bm-(h-Bm-top)*v/ymax;
+   label(g,18,28,`p = ${p}: ödenemeyen tutarlar ve bozuk üçlüler`,INK,'left',16);
+   for(let v=0;v<=Qm;v+=Qm>100?50:10)label(g,x(v),h-Bm+22,String(v),Q,'center',12);label(g,w-18,h-8,'ikinci para q →',Q,'right',12);
+   g.save();g.translate(16,top+(h-Bm-top)/2);g.rotate(-Math.PI/2);label(g,0,0,'ödenemeyen tutar r ↑',Q,'center',12);g.restore();
+   if($('ig').checked){g.save();g.strokeStyle=HI;g.globalAlpha=.9;g.lineWidth=2;g.setLineDash([]);g.shadowColor=HI;g.shadowBlur=8;
+     for(let k=1;k<p;k++){const yy=Math.min(k*Qm,ymax);g.beginPath();g.moveTo(x(0),y(0));g.lineTo(x(yy/k),y(yy));g.stroke();g.shadowBlur=0;label(g,x(yy/k)-6,y(yy)-8,`r = ${k}q`,HI,'right',13);g.shadowBlur=8}g.restore()}
+   pts=[];let nb=0;const rs=Math.max(1.6,Math.min(4.5,(w-L)/Qm/2.2));
+   for(let qq=2;qq<=Qm;qq++){if(qq===p||gcd(p,qq)!==1)continue;const F=p*qq-p-qq;
+     for(let n=1;n<=F;n++){let ok=false;for(let i=0;i*p<=n;i++)if((n-i*p)%qq===0){ok=true;break}if(ok)continue;
+       const pr=isP(n);if(pr&&isP(qq)&&isP(p))nb++;const X=x(qq),Y=y(n);pts.push([X,Y,qq,n,pr]);
+       if(pr)dot(g,X,Y,rs*0.85,B,3);else dot(g,X,Y,rs*0.55,'rgba(75,155,255,.7)')}}
+   $('iN').textContent=nb.toLocaleString('tr-TR');
+   {let ex=null;for(let qq=p+1;qq<=Qm&&!ex;qq++){const F=p*qq-p-qq;if(isP(qq)&&isP(F))ex=[qq,F]}if(ex){const [qq,F]=ex,X=x(qq),Y=y(F);g.beginPath();g.arc(X,Y,rs*3.2,0,7);g.strokeStyle='#fff';g.lineWidth=2;g.stroke();label(g,X+rs*4,Y-rs*3,`(${p}, ${qq}, ${F}): ${F} lira ${p} ve ${qq} ile ödenemez`,INK,'left',13)}}
+   if(hov){const [X,Y,qq,n,pr]=hov;g.beginPath();g.arc(X,Y,rs*2.6,0,7);g.strokeStyle=HI;g.lineWidth=2;g.stroke();
+     const t=pr&&isP(qq)&&isP(p)?`(${p}, ${qq}, ${n}): B zarı yapılamaz`:`${n} lira ${p} ve ${qq} ile ödenemez${pr?'':' (asal değil)'}`;label(g,Math.min(X+12,w-10),Math.max(Y-12,top),t,HI,X>w*0.6?'right':'left',14)}};
+ cv.addEventListener('pointermove',e=>{const [mx,my]=local(cv,e);let best=null,bd=144/((cv._v||{s:1}).s**2);for(const pt of pts){const d=(pt[0]-mx)**2+(pt[1]-my)**2;if(d<bd){bd=d;best=pt}}if(best!==hov){hov=best;draw()}});
+ cv.addEventListener('pointerleave',()=>{hov=null;draw()});
+ ['ip','iq','ig'].forEach(i=>$(i).oninput=()=>{hov=null;draw()});zoomable(cv,()=>draw());draw();new ResizeObserver(()=>draw()).observe(cv);}
+// PENCERE 6 · PARA SPİRALİ
+{const cv=$('sC');let S=null,th=0,t0=0,anim=0,hit=0;
+ const TAU=Math.PI*2;
+ const build=c=>{const g0=c.reduce((a,b)=>gcd(a,b),0);if(c.length<1||g0!==1||Math.min(...c)<2)return {err:'Paraların ortak böleni 1 olmalı ve her para en az 2 lira olmalı.'};
+   const L=Math.max(...c)**2+60;if(L>9000)return {err:'Bu paralar çok büyük; daha küçük değerler dene.'};
+   const s=new Uint8Array(L);s[0]=1;for(let n=1;n<L;n++)for(const x of c)if(n>=x&&s[n-x]){s[n]=1;break}
+   let F=-1;for(let n=0;n<L;n++)if(!s[n])F=n;
+   const d=[];for(let n=0;n<=F+1;n++)d.push(s[n]-(n?s[n-1]:0));
+   const T=[];d.forEach((v,n)=>{if(v)T.push([n,v])});
+   const Qat=t=>{let x=0,y=0;for(const [n,v] of T){x+=v*Math.cos(n*t);y+=v*Math.sin(n*t)}return [x,y]};
+   const M=Math.min(40000,Math.max(3000,40*(F+2)));const P=new Float64Array(2*(M+1));let R=0;
+   for(let i=0;i<=M;i++){const [x,y]=Qat(TAU*i/M);P[2*i]=x;P[2*i+1]=y;R=Math.max(R,Math.hypot(x,y))}
+   // sıfırlar: |Q| yerel minimumları, altın oranla incelt
+   const Z=[];const ab=i=>Math.hypot(P[2*i],P[2*i+1]);
+   for(let i=1;i<M;i++){if(ab(i)<=ab(i-1)&&ab(i)<ab(i+1)&&ab(i)<R*0.08){let a=TAU*(i-1)/M,b=TAU*(i+1)/M;const f=t=>Math.hypot(...Qat(t));
+     for(let k=0;k<60;k++){const m1=a+(b-a)*0.382,m2=a+(b-a)*0.618;if(f(m1)<f(m2))b=m2;else a=m1}const t=(a+b)/2;if(f(t)<1e-6)Z.push(t)}}
+   // Φ yapı taşları
+   const fac=[];let deg=0;if(F<=1500){let q=d.slice();for(let D=2;D<=4*(F+2)&&q.length>1;D++){let k=0;
+     while(q.length>1){const z=TAU/D;let x=0,y=0;for(let n=0;n<q.length;n++){x+=q[n]*Math.cos(n*z);y+=q[n]*Math.sin(n*z)}if(Math.hypot(x,y)>1e-6*Math.max(1,q.length))break;
+       const cp=cyc(D);q=divp(q,cp).map(Math.round);k++;deg+=cp.length-1}
+     if(k)fac.push([D,k])}}
+   const bro=[];const half=Math.floor(F/2);for(let n=0;n<=half;n++)if(!s[n]&&!s[F-n])bro.push(n);
+   return {c,s,F,d,T,P,M,R,Z,fac,deg,bro,gaps:[...s.slice(0,F+1)].filter(v=>!v).length}};
+ const sub=n=>String(n).replace(/\d/g,ch=>'₀₁₂₃₄₅₆₇₈₉'[ch]);
+ const col=u=>{const st=[[75,155,255],[150,90,255],[255,90,170],[255,122,89],[255,209,102]];const v=Math.min(.9999,Math.abs(1-2*u))*(st.length-1),i=Math.floor(v),f=v-i;const a=st[st.length-1-i],b=st[Math.max(0,st.length-2-i)];return `rgb(${a.map((x,j)=>Math.round(x+(b[j]-x)*f)).join(',')})`};
+ const draw=()=>{if(!S)return;const [g,w,h]=fit(cv,1);g.clearRect(0,0,w,h);
+   if(S.err){label(g,w/2,h/2,S.err,INK,'center',15);return}
+   const cx=w/2,cy=h/2+10,sc=(Math.min(w,h)/2-40)/S.R,X=x=>cx+x*sc,Y=y=>cy-y*sc;
+   g.strokeStyle='#1d2234';g.lineWidth=1;g.beginPath();g.moveTo(cx-14,cy);g.lineTo(cx+14,cy);g.moveTo(cx,cy-14);g.lineTo(cx,cy+14);g.stroke();
+   const iE=Math.floor(S.M*th/TAU),step=Math.max(1,Math.floor(S.M/1600)),seg=[];
+   for(let i=0;i<iE;i+=step)seg.push(i);seg.push(iE);
+   g.save();g.globalCompositeOperation='lighter';g.lineCap='round';
+   for(const [lw,al] of [[9,.10],[4,.22],[1.7,1]]){g.lineWidth=lw;g.globalAlpha=al;
+     for(let k=1;k<seg.length;k++){const a=seg[k-1],b=seg[k];g.strokeStyle=col(a/S.M);g.beginPath();g.moveTo(X(S.P[2*a]),Y(S.P[2*a+1]));for(let i=a+1;i<=b;i++)g.lineTo(X(S.P[2*i]),Y(S.P[2*i+1]));g.stroke()}}
+   g.restore();
+   // kollar
+   if($('spArm').checked&&S.T.length<=80&&th<TAU-1e-9){let x=0,y=0;g.lineWidth=1.3;
+     for(const [n,v] of S.T){const nx=x+v*Math.cos(n*th),ny=y+v*Math.sin(n*th);g.strokeStyle=v>0?'rgba(255,122,89,.85)':'rgba(241,243,248,.55)';g.beginPath();g.moveTo(X(x),Y(y));g.lineTo(X(nx),Y(ny));g.stroke();dot(g,X(nx),Y(ny),1.8,v>0?B:INK);x=nx;y=ny}
+     dot(g,X(x),Y(y),5,HI,14)}
+   // merkez parlaması
+   const fl=Math.max(0,1-(performance.now()-hit)/700);if(fl>0){g.save();g.strokeStyle=HI;g.globalAlpha=fl;g.lineWidth=3;g.shadowColor=HI;g.shadowBlur=20;g.beginPath();g.arc(cx,cy,10+30*(1-fl),0,TAU);g.stroke();g.restore()}
+   dot(g,cx,cy,3,'#fff');
+   // küçük birim çember
+   const r=Math.min(64,w*0.11),ux=w-r-24,uy=h-r-46;g.strokeStyle='#39405a';g.lineWidth=1.2;g.beginPath();g.arc(ux,uy,r,0,TAU);g.stroke();
+   label(g,ux,uy+r+20,'sıfırların yeri',Q,'center',12);
+   for(const z of S.Z){const on=z<=th+1e-9;dot(g,ux+r*Math.cos(z),uy-r*Math.sin(z),on?3.4:2,on?HI:'#5b6380',on?8:0)}
+   g.strokeStyle='rgba(255,209,102,.6)';g.beginPath();g.moveTo(ux,uy);g.lineTo(ux+r*Math.cos(th),uy-r*Math.sin(th));g.stroke();
+   label(g,18,30,`Paralar: ${S.c.join(', ')} lira`,INK,'left',17);
+   label(g,18,52,`${S.T.length} kol · en hızlısı ${S.F+1} tur döner`,Q,'left',13);
+   label(g,18,h-16,`θ = ${(th/TAU).toFixed(3)} tur`,Q,'left',13)};
+ const verdict=()=>{if(S.err)return S.err;const k=S.c.length,full=S.deg===S.F+1,nz=S.Z.length,b=S.bro.length;
+   const fs=S.fac.map(([D,m])=>'Φ'+sub(D)+(m>1?'²':'')).join(' · ');
+   let t=b===0?`<b>Ayna tam:</b> bozuk sütun yok, ${S.gaps} ödenemeyen tutar var (F + 1 = ${S.F+1}'in tam yarısı). `:(b===1&&S.F%2===0&&S.bro[0]===S.F/2?`<b>Tek kusur:</b> yalnızca orta sütun (${S.F/2} ile ${S.F/2}) bozuk. `:`<b>Ayna bozuk:</b> ${b} sütunda iki daire de boş. `);
+   if(full)t+=`Q tamamen yapı taşlarından oluşuyor: Q = ${fs}. ${S.F+1} sıfırın hepsi çemberde; eğri merkezden ${nz} farklı açıda geçiyor.`;
+   else if(nz===0)t+=`Eğri merkeze hiç değmiyor; Q'nun hiçbir sıfırı çemberde değil.`;
+   else t+=`Eğri merkezden ${nz} kez geçiyor ama ${S.F+1} sıfırın hepsi çemberde değil${fs?` (yapı taşı olarak yalnızca ${fs} var)`:''}.${b===0&&k>3?' Dört ve daha çok parada ayna tam olsa da bu olabilir.':''}`;
+   return t};
+ const play=()=>{cancelAnimationFrame(anim);t0=performance.now();th=0;let seen=0;$('spZ').textContent='0';const dur=RM?0:Math.min(16000,6000+S.F*40);
+   const f=now=>{th=dur?Math.min(TAU,TAU*(now-t0)/dur):TAU;if(!S.err){const c=S.Z.filter(z=>z<=th).length;if(c>seen){seen=c;hit=performance.now();$('spZ').textContent=c}}draw();if(th<TAU||performance.now()-hit<700)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};
+ const load=()=>{const v=$('sp').value;$('spoL').hidden=v!=='own';const c=(v==='own'?$('spo').value:v).split(/[^0-9]+/).filter(Boolean).map(Number);S=build(c);
+   $('spF').textContent=S.err?'–':S.F;$('spM').textContent=S.err?'–':(S.bro.length===0?'tam':S.bro.length===1&&S.bro[0]*2===S.F?'tek kusur':'bozuk');$('spM').style.color=S.bro.length?B:HI;$('spCap').innerHTML=verdict();play()};
+ $('sp').oninput=load;$('spo').onchange=load;$('spPlay').onclick=play;$('spArm').oninput=draw;
+ zoomable(cv,draw);load();new ResizeObserver(()=>draw()).observe(cv);}
+
+}
+</script>
+</body>
+</html>
