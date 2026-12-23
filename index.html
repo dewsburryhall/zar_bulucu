@@ -412,7 +412,7 @@ const sup = n => String(n).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])
 const fmt = n => typeof n === 'bigint' ? n.toLocaleString('tr-TR') : Number(n).toLocaleString('tr-TR');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const big = n => { const t = n.toString(); return [fmt(n), t.length > 12 ? t.length + ' basamaklı' : '']; };
-const PRESETS = [['Sicherman: 6 + 6',6,6,6,6],['6 + 6 → 4 ve 9',6,6,4,9],['6 + 6 → 2 ve 18',6,6,2,18],['Rusin: 6 + 5',6,5,6,5],["12 + 7 (raporun Tablo 7'si)",12,7,12,7],['8 + 8',8,8,8,8],['165 + 165 → 225 ve 121: (3, 5, 11)',165,165,225,121],['42 + 42 → 36 ve 49: (2, 3, 7)',42,42,36,49]];
+const PRESETS = [['Sicherman: 6 + 6',6,6,6,6],['6 + 6 → 4 ve 9',6,6,4,9],['6 + 6 → 2 ve 18',6,6,2,18],['Rusin: 6 + 5',6,5,6,5],["12 + 7 (raporun Tablo 10'u)",12,7,12,7],['8 + 8',8,8,8,8],['165 + 165 → 225 ve 121: (3, 5, 11)',165,165,225,121],['42 + 42 → 36 ve 49: (2, 3, 7)',42,42,36,49]];
 const NAMES = {'6,6,6,6': 'Sicherman zarları', '6,5,6,5': "Rusin'in zarları"};
 let R = null, sel = 0, rsel = 0;
 $('presets').innerHTML = PRESETS.map((p, i) => `<button class="chip" type="button" data-i="${i}">${esc(p[0])}</button>`).join('');
